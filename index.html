@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="บะเราะกะฮ์" />
+  <meta name="theme-color" content="#063729" />
+  <link rel="manifest" href="manifest.json" />
+  <title>บะเราะกะฮ์ (Barakah) - บัญชีการเงินตามหลักอิสลาม</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --emerald-900: #063729;
+      --emerald-800: #0a4d3a;
+      --emerald-700: #0f684e;
+      --emerald-100: #e6f4ef;
+      --gold-600: #b8860b;
+      --gold-500: #d4af37;
+      --gold-200: #f3e5ab;
+      --ivory-bg: #faf8f2;
+      --card-bg: #ffffff;
+      --text-main: #1c2824;
+      --text-muted: #5c6b66;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --warning: #b45309;
+      --warning-bg: #fffbeb;
+      --border: #e2dfd5;
+      --radius: 14px;
+      --shadow: 0 3px 12px rgba(6, 55, 41, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Sarabun', sans-serif;
+      background-color: var(--ivory-bg);
+      color: var(--text-main);
+      line-height: 1.45;
+      padding-bottom: 36px;
+      overflow-x: hidden;
+    }
+
+    button, input, select {
+      touch-action: manipulation;
+    }
+
+    .islamic-header {
+      background: linear-gradient(135deg, var(--emerald-900) 0%, var(--emerald-800) 100%);
+      color: #fff;
+      padding: 14px 12px 24px;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 3px solid var(--gold-500);
+    }
+
+    .islamic-header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.08;
+      background-image: radial-gradient(circle at 20px 20px, var(--gold-500) 2px, transparent 2px),
+                        linear-gradient(45deg, transparent 48%, var(--gold-500) 49%, var(--gold-500) 51%, transparent 52%),
+                        linear-gradient(-45deg, transparent 48%, var(--gold-500) 49%, var(--gold-500) 51%, transparent 52%);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .header-top {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-emblem {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(212, 175, 55, 0.16);
+      border: 1.5px solid var(--gold-500);
+      display: grid;
+      place-items: center;
+      font-family: 'Amiri', serif;
+      font-size: 19px;
+      color: var(--gold-200);
+      flex-shrink: 0;
+    }
+
+    .brand-title > div { min-width: 0; }
+    .brand-title h1 { font-size: 1.15rem; font-weight: 700; color: #fff; line-height: 1.25; }
+    .brand-title p { font-size: 0.74rem; color: var(--gold-200); line-height: 1.3; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-family: 'Sarabun', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-gold { background: var(--gold-500); color: var(--emerald-900); }
+    .btn-gold:hover { background: #e3be44; }
+
+    .btn-outline-light {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+    }
+    .btn-outline-light:hover { background: rgba(255,255,255,0.22); }
+
+    .btn-emerald { background: var(--emerald-800); color: #fff; }
+    .btn-emerald:hover { background: var(--emerald-700); }
+
+    .btn-danger { background: var(--danger); color: #fff; }
+
+    .btn-ghost {
+      background: var(--ivory-bg);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { background: #f0ece1; }
+
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(0,0,0,0.25);
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      color: var(--gold-200);
+      border: 1px solid rgba(212,175,55,0.3);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .status-bar {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.76rem;
+    }
+
+    .status-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      background: var(--gold-500);
+      color: var(--emerald-900);
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: -14px;
+      margin-bottom: 10px;
+    }
+
+    @media (min-width: 820px) {
+      .summary-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      border-radius: 11px;
+      padding: 9px 10px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--emerald-700);
+      min-width: 0;
+    }
+
+    .stat-card.gold { border-top-color: var(--gold-500); }
+    .stat-card.danger { border-top-color: var(--danger); }
+
+    .stat-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+      line-height: 1.25;
+    }
+
+    .stat-value {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--emerald-900);
+      line-height: 1.25;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .stat-card.danger .stat-value { color: var(--danger); }
+
+    .stat-sub {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      line-height: 1.25;
+    }
+
+    .wallets-bar {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    @media (min-width: 820px) {
+      .wallets-bar { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    }
+
+    .wallet-chip {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+      cursor: pointer;
+      text-align: left;
+      font-family: 'Sarabun', sans-serif;
+      min-width: 0;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .wallet-chip:hover {
+      transform: translateY(-1px);
+      border-color: var(--emerald-700);
+    }
+
+    .wallet-chip-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .wallet-chip span {
+      font-size: 0.76rem;
+      color: var(--text-main);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .wallet-chip small {
+      font-size: 0.64rem;
+      color: var(--emerald-700);
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .wallet-chip strong {
+      font-size: 0.92rem;
+      color: var(--emerald-900);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .wallet-chip.riba-chip {
+      background: var(--danger-bg);
+      border-color: #fecaca;
+    }
+    .wallet-chip.riba-chip:hover { border-color: var(--danger); }
+    .wallet-chip.riba-chip span,
+    .wallet-chip.riba-chip strong { color: var(--danger); }
+    .wallet-chip.riba-chip small { color: #991b1b; }
+
+    .collapsible-card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .collapsible-header {
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: #fcfbf7;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    @media (min-width: 640px) {
+      .collapsible-header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    .collapsible-header:hover { background: #f6f3e8; }
+
+    .collapsible-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    @media (min-width: 640px) {
+      .collapsible-title-row { width: auto; }
+    }
+
+    .collapsible-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--emerald-900);
+    }
+
+    .mini-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      font-size: 0.72rem;
+    }
+
+    .mini-pill {
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--ivory-bg);
+      border: 1px solid var(--border);
+      font-weight: 600;
+    }
+
+    .collapsible-body {
+      display: none;
+      padding: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .collapsible-card.open .collapsible-body { display: block; }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--emerald-900);
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-group { margin-bottom: 8px; }
+    .form-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 3px;
+      color: var(--text-main);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #cfc9ba;
+      font-family: 'Sarabun', sans-serif;
+      font-size: 15px;
+      background: #fff;
+      min-width: 0;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--emerald-700);
+      box-shadow: 0 0 0 2px rgba(15, 104, 78, 0.12);
+    }
+
+    .amount-input-wrap {
+      display: flex;
+      gap: 6px;
+      align-items: stretch;
+    }
+
+    .calc-trigger-btn {
+      background: var(--emerald-100);
+      color: var(--emerald-900);
+      border: 1px solid var(--emerald-700);
+      border-radius: 8px;
+      padding: 0 10px;
+      font-size: 1rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 540px) {
+      .row-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .row-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .row-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .progress-wrap {
+      background: #ebe7dc;
+      height: 8px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 6px 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--emerald-700), var(--gold-500));
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    .breakdown-box {
+      background: var(--ivory-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    .monthly-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .mkpi {
+      background: #fff;
+      padding: 6px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      min-width: 0;
+    }
+
+    .mkpi small { display: block; font-size: 0.68rem; color: var(--text-muted); }
+    .mkpi strong { font-size: 0.84rem; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .bar-row { margin-bottom: 6px; font-size: 0.74rem; }
+    .bar-label { display: flex; justify-content: space-between; gap: 6px; margin-bottom: 2px; }
+    .bar-track { background: #e5e1d5; height: 6px; border-radius: 999px; overflow: hidden; }
+    .bar-fill-green { background: #0f9d58; height: 100%; }
+    .bar-fill-blue { background: #1a73e8; height: 100%; }
+    .bar-fill-gold { background: #d97706; height: 100%; }
+
+    .tx-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .tx-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: var(--ivory-bg);
+      border: 1px solid var(--border);
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .tx-badge {
+      display: inline-block;
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+      margin-bottom: 2px;
+    }
+
+    .badge-halal { background: var(--emerald-100); color: var(--emerald-800); }
+    .badge-riba { background: var(--danger-bg); color: var(--danger); }
+    .badge-expense { background: #eef2ff; color: #3730a3; }
+    .badge-purify { background: var(--warning-bg); color: var(--warning); }
+
+    .wallet-tag {
+      display: inline-block;
+      font-size: 0.65rem;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: #ece8dc;
+      color: var(--text-main);
+      margin-left: 3px;
+    }
+
+    .tx-amount {
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-align: right;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 35, 26, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      z-index: 999;
+      backdrop-filter: blur(2px);
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: var(--card-bg);
+      max-width: 520px;
+      width: 100%;
+      border-radius: 16px;
+      border: 2px solid var(--gold-500);
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+      animation: popIn 0.18s ease;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-box.calc-modal-box { max-width: 340px; z-index: 1010; }
+    #calcModal { z-index: 1005; }
+
+    @keyframes popIn {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-header {
+      background: var(--emerald-900);
+      color: var(--gold-200);
+      padding: 11px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--gold-500);
+      flex-shrink: 0;
+      font-size: 0.92rem;
+    }
+
+    .modal-body {
+      padding: 14px;
+      overflow-y: auto;
+    }
+
+    .wallet-modal-summary {
+      background: var(--ivory-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .calc-screen {
+      background: var(--ivory-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      text-align: right;
+      margin-bottom: 8px;
+    }
+
+    .calc-expr { font-size: 0.78rem; color: var(--text-muted); min-height: 16px; word-break: break-all; }
+    .calc-result { font-size: 1.45rem; font-weight: 700; color: var(--emerald-900); word-break: break-all; }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .calc-key {
+      padding: 10px 0;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-family: 'Sarabun', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+    .calc-key.op { background: var(--emerald-100); color: var(--emerald-900); border-color: #b7dfd1; }
+    .calc-key.clear { background: var(--danger-bg); color: var(--danger); border-color: #fecaca; }
+    .calc-key.eq { background: var(--gold-500); color: var(--emerald-900); border-color: var(--gold-600); }
+
+    .dua-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .arabic-text {
+      font-family: 'Amiri', serif;
+      font-size: 1.32rem;
+      line-height: 1.9;
+      text-align: right;
+      direction: rtl;
+      color: var(--emerald-900);
+      background: var(--ivory-bg);
+      padding: 10px;
+      border-radius: 10px;
+      border-right: 3px solid var(--gold-500);
+      margin-bottom: 8px;
+    }
+
+    .dua-translit { font-size: 0.84rem; color: var(--gold-600); font-weight: 600; margin-bottom: 4px; }
+    .dua-meaning { font-size: 0.84rem; color: var(--text-main); }
+  </style>
+</head>
+<body>
+
+  <header class="islamic-header">
+    <div class="container">
+      <div class="header-top">
+        <div class="brand-title">
+          <div class="brand-emblem">ب</div>
+          <div>
+            <h1>บะเราะกะฮ์ (Barakah)</h1>
+            <p>บัญชีรายรับ-รายจ่าย แยกกระเป๋าเงิน และซะกาตตามอิสลาม</p>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <label class="toggle-pill" title="เปิดหรือปิดดุอาอ์ป๊อปอัพอัตโนมัติหลังบันทึกรายการ">
+            <input type="checkbox" id="autoDuaToggle" checked style="width:auto;" />
+            <span>ดุอาอ์อัตโนมัติ</span>
+          </label>
+          <button type="button" class="btn btn-outline-light" onclick="openCalcModal('wqAmount')">🧮 เครื่องคิดเลข</button>
+          <button type="button" class="btn btn-gold" onclick="openDuaLibrary()">🤲 คลังดุอาอ์</button>
+          <button type="button" class="btn btn-outline-light" onclick="openBackupModal()">💾 สำรอง/กู้คืน</button>
+          <button type="button" class="btn btn-outline-light" onclick="openGuideModal()">📖 คู่มือ</button>
+        </div>
+      </div>
+
+      <div class="status-bar">
+        <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+          <span style="color:var(--gold-200);">สถานะการเงิน:</span>
+          <span class="status-badge" id="statusBadge">กำลังประเมิน...</span>
+        </div>
+        <div style="color:#e6f4ef; line-height:1.35;" id="statusAdvice">
+          บันทึกรายรับและรายจ่ายเพื่อประเมินความเพียงพอและเกณฑ์ซะกาต
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="summary-grid">
+      <div class="stat-card">
+        <div class="stat-label">เงินฮาลาลสุทธิรวม (3 กระเป๋า)</div>
+        <div class="stat-value" id="netHalalDisplay">฿0</div>
+        <div class="stat-sub">ไม่รวมดอกเบี้ยต้องคัดออก</div>
+      </div>
+
+      <div class="stat-card gold">
+        <div class="stat-label">ซะกาตประเมิน (2.5%/ปี)</div>
+        <div class="stat-value" id="zakatDueDisplay">฿0</div>
+        <div class="stat-sub" id="nisabStatusText">ยังไม่ถึงเกณฑ์ขั้นต่ำ (นิศอบ)</div>
+      </div>
+
+      <div class="stat-card danger">
+        <div class="stat-label">เงินต้องคัดออก (ดอกเบี้ย)</div>
+        <div class="stat-value" id="ribaHoldDisplay">฿0</div>
+        <div class="stat-sub">ห้ามใช้ส่วนตัว ต้องจ่ายออกสาธารณะ</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">จำเป็น + ทำทานเดือนนี้</div>
+        <div class="stat-value" id="monthlyObligationDisplay">฿0</div>
+        <div class="stat-sub">ครอบครัว พื้นฐาน และทาน</div>
+      </div>
+    </section>
+
+    <section class="wallets-bar">
+      <button type="button" class="wallet-chip" onclick="openWalletModal('CASH')">
+        <div class="wallet-chip-left">
+          <span>💵 กระเป๋าเงินสด</span>
+          <small>กดรับ/จ่าย & ดูประวัติ</small>
+        </div>
+        <strong id="walletCashDisplay">฿0</strong>
+      </button>
+
+      <button type="button" class="wallet-chip" onclick="openWalletModal('BANK')">
+        <div class="wallet-chip-left">
+          <span>🏦 บัญชีหมุนเวียน / วาดีอะฮ์</span>
+          <small>กดรับ/จ่าย & ดูประวัติ</small>
+        </div>
+        <strong id="walletBankDisplay">฿0</strong>
+      </button>
+
+      <button type="button" class="wallet-chip" onclick="openWalletModal('SAVINGS')">
+        <div class="wallet-chip-left">
+          <span>🕌 เงินออมฮาลาล / ซะกาต</span>
+          <small>กดรับ/จ่าย & ดูประวัติ</small>
+        </div>
+        <strong id="walletSavingsDisplay">฿0</strong>
+      </button>
+
+      <button type="button" class="wallet-chip riba-chip" onclick="openWalletModal('RIBA')">
+        <div class="wallet-chip-left">
+          <span>⚠️ กล่องดอกเบี้ยต้องคัดออก</span>
+          <small>กดบันทึก/ชำระล้าง & ประวัติ</small>
+        </div>
+        <strong id="walletRibaDisplay">฿0</strong>
+      </button>
+    </section>
+
+    <section class="collapsible-card" id="monthlyHistoryCard">
+      <div class="collapsible-header" onclick="toggleMonthlyHistoryCard()">
+        <div class="collapsible-title-row">
+          <span class="collapsible-title">📊 สรุปรายเดือนและประวัติรายการ</span>
+          <button type="button" class="btn btn-ghost" style="padding:3px 8px; font-size:0.74rem;" id="toggleHistoryBtn">
+            ▼ เปิดดู
+          </button>
+        </div>
+        <div class="mini-pills">
+          <span class="mini-pill" style="color:var(--emerald-800);" id="pillIncome">รับ: ฿0</span>
+          <span class="mini-pill" style="color:var(--danger);" id="pillExpense">จ่าย: ฿0</span>
+          <span class="mini-pill" style="color:var(--emerald-900);" id="pillNet">คงเหลือ: ฿0</span>
+        </div>
+      </div>
+
+      <div class="collapsible-body">
+        <div style="display:flex; justify-content:flex-end; gap:6px; margin-bottom:8px;">
+          <button type="button" class="btn btn-ghost" style="padding:4px 9px; font-size:0.74rem;" onclick="exportCSV()">ส่งออก CSV</button>
+          <button type="button" class="btn btn-ghost" style="padding:4px 9px; font-size:0.74rem; color:var(--danger);" onclick="clearAllData()">ล้างข้อมูล</button>
+        </div>
+
+        <div class="row-3" style="margin-bottom:8px;">
+          <div>
+            <input type="month" id="filterMonth" onchange="render()" title="เลือกเดือนที่ต้องการดู" />
+          </div>
+          <div>
+            <select id="filterType" onchange="render()">
+              <option value="ALL">ทุกประเภท</option>
+              <option value="HALAL_INCOME">เฉพาะรายรับฮาลาล</option>
+              <option value="EXPENSE_ALL">เฉพาะรายจ่ายทั้งหมด</option>
+              <option value="NON_HALAL">เฉพาะดอกเบี้ย/คัดออก</option>
+            </select>
+          </div>
+          <div>
+            <input type="text" id="filterSearch" oninput="render()" placeholder="🔍 ค้นหาหมวด/บันทึก..." />
+          </div>
+        </div>
+
+        <div class="breakdown-box">
+          <div class="monthly-kpis">
+            <div class="mkpi">
+              <small>รายรับเดือนนี้</small>
+              <strong style="color:var(--emerald-800);" id="mIncomeDisplay">฿0</strong>
+            </div>
+            <div class="mkpi">
+              <small>รายจ่ายเดือนนี้</small>
+              <strong style="color:var(--danger);" id="mExpenseDisplay">฿0</strong>
+            </div>
+            <div class="mkpi">
+              <small>คงเหลือสุทธิ</small>
+              <strong style="color:var(--emerald-900);" id="mNetDisplay">฿0</strong>
+            </div>
+          </div>
+
+          <div class="bar-row">
+            <div class="bar-label">
+              <span>1. ภาระศาสนา/ครอบครัว</span>
+              <span id="catObAmt">฿0 (0%)</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill-green" id="catObBar" style="width:0%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">
+              <span>2. ปัจจัยพื้นฐานจำเป็น</span>
+              <span id="catBaAmt">฿0 (0%)</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill-blue" id="catBaBar" style="width:0%"></div></div>
+          </div>
+          <div class="bar-row" style="margin-bottom:0;">
+            <div class="bar-label">
+              <span>3. รายจ่ายเสริมที่อนุญาต</span>
+              <span id="catExAmt">฿0 (0%)</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill-gold" id="catExBar" style="width:0%"></div></div>
+          </div>
+        </div>
+
+        <div class="tx-list" id="txList"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">
+        <span>⚖️ เกณฑ์ซะกาต (ทองคำ 85 กรัม)</span>
+        <button type="button" class="btn btn-ghost" style="padding:3px 8px; font-size:0.74rem;" onclick="toggleGoldSetting()">ตั้งค่าราคาทอง</button>
+      </div>
+
+      <div id="goldSettingBox" style="display:none; background:var(--ivory-bg); padding:8px; border-radius:8px; margin-bottom:8px; border:1px solid var(--border);">
+        <div class="row-2">
+          <div class="form-group" style="margin:0;">
+            <label>ราคาทองคำต่อ 1 บาท (15.244g)</label>
+            <input type="number" id="goldPricePerBaht" value="44000" onchange="saveSettings()" />
+          </div>
+          <div class="form-group" style="margin:0;">
+            <label>วันเริ่มถึงเกณฑ์ (รอบปีเฮาล์)</label>
+            <input type="date" id="hawlStartDate" onchange="saveSettings()" />
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:0.8rem;">
+        <span>เกณฑ์นิศอบ: <strong id="nisabTargetDisplay">฿245,342</strong></span>
+        <span id="nisabPercentDisplay">0.0%</span>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-fill" id="nisabProgressBar"></div>
+      </div>
+      <p style="font-size:0.74rem; color:var(--text-muted); line-height:1.35;" id="hawlInfoText">
+        <strong>คำอธิบายง่ายๆ:</strong> หากเงินออมฮาลาลสุทธิมีถึงเกณฑ์นี้ และเก็บครบ 1 ปีจันทรคติ (354 วัน) จึงมีหน้าที่จ่ายซะกาต 2.5%
+      </p>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="walletModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <strong id="walletModalTitle">กระเป๋าเงิน</strong>
+        <button type="button" onclick="closeModal('walletModal')" style="background:none; border:none; color:#fff; font-size:1.15rem; cursor:pointer;">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="wallet-modal-summary">
+          <div style="min-width:0;">
+            <div style="font-size:0.74rem; color:var(--text-muted);" id="walletModalDesc">ยอดคงเหลือปัจจุบัน</div>
+            <div style="font-size:1.3rem; font-weight:700; color:var(--emerald-900);" id="walletModalBalance">฿0</div>
+          </div>
+          <button type="button" class="btn btn-danger" id="walletPurifyBtn" style="display:none;" onclick="purifyRibaFromModal()">
+            ชำระล้างยอดค้างออก
+          </button>
+        </div>
+
+        <form id="walletQuickForm" style="background:var(--ivory-bg); padding:10px; border-radius:10px; border:1px solid var(--border); margin-bottom:12px;">
+          <div style="font-size:0.82rem; font-weight:700; color:var(--emerald-900); margin-bottom:6px;">
+            ⚡ บันทึกรับ/จ่ายในกระเป๋านี้ทันที
+          </div>
+          <div class="row-2" id="walletStandardFields">
+            <div class="form-group">
+              <label>ทำรายการ</label>
+              <select id="wqDirection" onchange="updateWalletQuickCategories()">
+                <option value="IN">รับเงินเข้า (+)</option>
+                <option value="OUT">จ่ายเงินออก (-)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>หมวดหมู่</label>
+              <select id="wqCategory"></select>
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="form-group">
+              <label>จำนวนเงิน (บาท)</label>
+              <div class="amount-input-wrap">
+                <input type="number" id="wqAmount" min="0.01" step="any" placeholder="เช่น 200" required />
+                <button type="button" class="calc-trigger-btn" onclick="openCalcModal('wqAmount')" title="เปิดเครื่องคิดเลข">🧮</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>บันทึกสั้นๆ</label>
+              <input type="text" id="wqNote" placeholder="เช่น ค่าอาหาร, ดอกเบี้ยบัญชี" />
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-emerald" style="width:100%; justify-content:center; padding:8px;">
+            + บันทึกลงกระเป๋านี้
+          </button>
+        </form>
+
+        <div style="font-size:0.82rem; font-weight:700; color:var(--emerald-900); margin-bottom:6px;">
+          🕒 ประวัติรายการเข้า-ออกของกระเป๋านี้
+        </div>
+        <div class="tx-list" id="walletTxList" style="max-height:200px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="calcModal">
+    <div class="modal-box calc-modal-box">
+      <div class="modal-header">
+        <strong>🧮 เครื่องคิดเลขในตัวแอป</strong>
+        <button type="button" onclick="closeModal('calcModal')" style="background:none; border:none; color:#fff; font-size:1.15rem; cursor:pointer;">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="calc-screen">
+          <div class="calc-expr" id="calcExpr">0</div>
+          <div class="calc-result" id="calcDisplay">0</div>
+        </div>
+
+        <div class="calc-grid">
+          <button type="button" class="calc-key clear" onclick="calcClear()">C</button>
+          <button type="button" class="calc-key op" onclick="calcBackspace()">⌫</button>
+          <button type="button" class="calc-key op" onclick="calcInput('%')">%</button>
+          <button type="button" class="calc-key op" onclick="calcInput('/')">÷</button>
+
+          <button type="button" class="calc-key" onclick="calcInput('7')">7</button>
+          <button type="button" class="calc-key" onclick="calcInput('8')">8</button>
+          <button type="button" class="calc-key" onclick="calcInput('9')">9</button>
+          <button type="button" class="calc-key op" onclick="calcInput('*')">×</button>
+
+          <button type="button" class="calc-key" onclick="calcInput('4')">4</button>
+          <button type="button" class="calc-key" onclick="calcInput('5')">5</button>
+          <button type="button" class="calc-key" onclick="calcInput('6')">6</button>
+          <button type="button" class="calc-key op" onclick="calcInput('-')">−</button>
+
+          <button type="button" class="calc-key" onclick="calcInput('1')">1</button>
+          <button type="button" class="calc-key" onclick="calcInput('2')">2</button>
+          <button type="button" class="calc-key" onclick="calcInput('3')">3</button>
+          <button type="button" class="calc-key op" onclick="calcInput('+')">+</button>
+
+          <button type="button" class="calc-key" onclick="calcInput('00')">00</button>
+          <button type="button" class="calc-key" onclick="calcInput('0')">0</button>
+          <button type="button" class="calc-key" onclick="calcInput('.')">.</button>
+          <button type="button" class="calc-key eq" onclick="calcEvaluate()">=</button>
+        </div>
+
+        <button type="button" class="btn btn-emerald" style="width:100%; justify-content:center; padding:9px;" onclick="applyCalcToAmount()">
+          ✅ นำยอดนี้ไปใส่ช่องจำนวนเงิน
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="duaModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <strong id="duaModalTitle">🤲 ดุอาอ์ประจำจังหวะการเงิน</strong>
+        <button type="button" onclick="closeModal('duaModal')" style="background:none; border:none; color:#fff; font-size:1.15rem; cursor:pointer;">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="dua-tabs">
+          <button type="button" class="btn btn-ghost" style="padding:4px 8px; font-size:0.74rem;" onclick="showDuaByKey('WELCOME_INCOME')">ขอริสกีฮาลาล</button>
+          <button type="button" class="btn btn-ghost" style="padding:4px 8px; font-size:0.74rem;" onclick="showDuaByKey('CHARITY')">จ่ายซะกาต/ทำทาน</button>
+          <button type="button" class="btn btn-ghost" style="padding:4px 8px; font-size:0.74rem;" onclick="showDuaByKey('DEBT')">ขอปลดหนี้</button>
+          <button type="button" class="btn btn-ghost" style="padding:4px 8px; font-size:0.74rem;" onclick="showDuaByKey('PURIFY')">ชำระล้างทรัพย์</button>
+        </div>
+        <div class="arabic-text" id="duaArabic"></div>
+        <div class="dua-translit" id="duaTranslit"></div>
+        <div class="dua-meaning" id="duaMeaning"></div>
+        <div style="margin-top:12px; display:flex; justify-content:flex-end; gap:6px;">
+          <button type="button" class="btn btn-ghost" onclick="copyCurrentDua()">คัดลอกดุอาอ์</button>
+          <button type="button" class="btn btn-emerald" onclick="closeModal('duaModal')">อามีน / ปิด</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="backupModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <strong>💾 สำรองและกู้คืนข้อมูลส่วนตัว</strong>
+        <button type="button" onclick="closeModal('backupModal')" style="background:none; border:none; color:#fff; font-size:1.15rem; cursor:pointer;">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:0.84rem; margin-bottom:10px;">
+          ข้อมูลเก็บไว้ในเบราว์เซอร์ของเครื่องนี้ 100% สามารถดาวน์โหลดไฟล์ <strong>.JSON</strong> เก็บสำรองหรือย้ายเครื่องได้ครับ
+        </p>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <button type="button" class="btn btn-emerald" style="justify-content:center; padding:9px;" onclick="exportJSON()">⬇️ ดาวน์โหลดไฟล์สำรองข้อมูล (.JSON)</button>
+          <label class="btn btn-gold" style="justify-content:center; padding:9px; cursor:pointer;">
+            ⬆️ กู้คืนข้อมูลจากไฟล์สำรอง (.JSON)
+            <input type="file" id="importJsonInput" accept=".json" style="display:none;" onchange="importJSON(event)" />
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="guideModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <strong>📖 คู่มือการใช้งาน</strong>
+        <button type="button" onclick="closeModal('guideModal')" style="background:none; border:none; color:#fff; font-size:1.15rem; cursor:pointer;">✕</button>
+      </div>
+      <div class="modal-body" style="font-size:0.84rem; display:flex; flex-direction:column; gap:8px;">
+        <p><strong>1. แตะที่กล่องกระเป๋าเงิน:</strong> กดที่กล่องเงินสด บัญชีหมุนเวียน เงินออม หรือกล่องดอกเบี้ย เพื่อบันทึกรับ/จ่าย ใช้เครื่องคิดเลข และดูประวัติเฉพาะกระเป๋านั้นได้ทันที</p>
+        <p><strong>2. เปิดดูสรุปรายเดือน:</strong> กดแถบ "สรุปรายเดือนและประวัติรายการ" เพื่อกางดูหรือพับเก็บได้โดยไม่ต้องเลื่อนลงลึก</p>
+        <p><strong>3. หมายเหตุ:</strong> ตัวเลขซะกาตเป็นการประเมินเบื้องต้นจากเกณฑ์ทองคำ 85 กรัม ควรตรวจสอบรายละเอียดเฉพาะกรณีกับผู้รู้เพิ่มเติม</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'barakah_islamic_finance_v1';
+
+    const WALLET_LABELS = {
+      CASH: '💵 เงินสด',
+      BANK: '🏦 บัญชีหมุนเวียน',
+      SAVINGS: '🕌 เงินออมฮาลาล',
+      RIBA: '⚠️ กล่องดอกเบี้ยต้องคัดออก'
+    };
+
+    const CATEGORIES = {
+      HALAL_INCOME: ['เงินเดือน/ค่าจ้าง', 'กำไรค้าขายฮาลาล', 'รายได้เสริมสุจริต', 'เงินปันผล/กำไรมุฎอเราะบะฮ์'],
+      NON_HALAL: ['ดอกเบี้ยเงินฝากธนาคาร', 'รายรับไม่สะอาดต้องคัดออก'],
+      EXPENSE_OBLIGATION: ['นาฟาเกาะฮ์ (เลี้ยงดูครอบครัว/บุตร/พ่อแม่)', 'จ่ายซะกาต', 'เศาะดะเกาะฮ์ (ทำบุญ/บริจาค)', 'ชำระหนี้สิน'],
+      EXPENSE_BASIC: ['อาหารและเครื่องดื่มฮาลาล', 'ที่พักอาศัย/ค่าน้ำ/ค่าไฟ', 'เดินทางและค่าน้ำมันทำงาน', 'สุขภาพและการศึกษา'],
+      EXPENSE_EXTRA: ['พักผ่อนกับครอบครัว', 'ของใช้ส่วนตัวที่อนุญาต', 'ออมเพื่อฮัจญ์/อุมเราะฮ์']
+    };
+
+    const DUAS = {
+      WELCOME_INCOME: {
+        title: '🤲 ดุอาอ์ขอริสกีที่ฮาลาลและมีบะเราะกะฮ์',
+        arabic: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا',
+        translit: 'อัลลอฮุมมะ อินนี อัสอะลุกะ อิลมัน นาฟิอัน วะริซกอน ฏ็อยยิบัน วะอะมะลัน มุตะก็อบบะลา',
+        meaning: 'โอ้อัลลอฮ์ แท้จริงข้าพระองค์ขอต่อพระองค์ซึ่งความรู้ที่เป็นประโยชน์ ริสกีที่ดีงาม (ฮาลาล) และการงานที่ถูกตอบรับ (บันทึกโดย อิบนุ มาญะฮ์)'
+      },
+      CHARITY: {
+        title: '🤲 ดุอาอ์เมื่อจ่ายซะกาตหรือทำเศาะดะเกาะฮ์',
+        arabic: 'رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنْتَ السَّمِيعُ الْعَلِيمُ',
+        translit: 'ร็อบบะนา ตะก็อบบัล มินนา อินนะกะ อันตัส สะมีอุล อะลีม',
+        meaning: 'โอ้พระเจ้าของเรา โปรดทรงตอบรับจากพวกเราด้วยเถิด แท้จริงพระองค์คือผู้ทรงได้ยิน ผู้ทรงรอบรู้ (อัล-บะเกาะเราะฮ์ 2:127)'
+      },
+      DEBT: {
+        title: '🤲 ดุอาอ์ขอความพอเพียงด้วยสิ่งฮาลาลและปลดเปลื้องหนี้',
+        arabic: 'اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ، وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ',
+        translit: 'อัลลอฮุมมักฟินี บิฮะลาลิกะ อัน ฮะรอมิกะ วะอัฆนินี บิฟัฎลิกะ อัมมัน สิวาก',
+        meaning: 'โอ้อัลลอฮ์ โปรดให้ข้าพระองค์พอเพียงด้วยสิ่งฮาลาลของพระองค์จากสิ่งฮะรอมของพระองค์ และโปรดให้ข้าพระองค์มั่งมีด้วยความโปรดปรานของพระองค์โดยไม่ต้องพึ่งพาผู้ใดนอกจากพระองค์ (บันทึกโดย อัต-ติรมิซีย์)'
+      },
+      PURIFY: {
+        title: '🤲 ดุอาอ์ขอให้หัวใจและการงานสะอาดบริสุทธิ์',
+        arabic: 'اللَّهُمَّ طَهِّرْ قَلْبِي وَمَالِي مِنَ الْحَرَامِ وَالشُّبُهَاتِ',
+        translit: 'อัลลอฮุมมะ ฏ็อฮ์ฮิร ก็อลบี วะมาลี มินัล ฮะรอมิ วัชชุบุฮาต',
+        meaning: 'โอ้อัลลอฮ์ โปรดชำระหัวใจและทรัพย์สินของข้าพระองค์ให้สะอาดพ้นจากสิ่งต้องห้ามและสิ่งที่คลุมเครือทั้งปวง'
+      }
+    };
+
+    let state = {
+      transactions: [],
+      settings: {
+        goldPricePerBaht: 44000,
+        hawlStartDate: '',
+        autoDua: true,
+        historyCardOpen: false
+      }
+    };
+
+    let activeWalletModal = 'CASH';
+    let calcTargetInputId = 'wqAmount';
+    let currentDuaObj = DUAS.WELCOME_INCOME;
+    let calcExpression = '';
+    let calcLastVal = 0;
+
+    function init() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          state = JSON.parse(saved);
+        } catch (e) { console.error(e); }
+      }
+      state.settings = state.settings || {};
+
+      const now = new Date();
+      document.getElementById('filterMonth').value = now.toISOString().slice(0, 7);
+      document.getElementById('goldPricePerBaht').value = state.settings.goldPricePerBaht || 44000;
+      document.getElementById('hawlStartDate').value = state.settings.hawlStartDate || '';
+      document.getElementById('autoDuaToggle').checked = state.settings.autoDua !== false;
+
+      setHistoryCardOpen(Boolean(state.settings.historyCardOpen));
+
+      document.getElementById('autoDuaToggle').addEventListener('change', (e) => {
+        state.settings.autoDua = e.target.checked;
+        saveState();
+      });
+
+      render();
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function saveSettings() {
+      state.settings.goldPricePerBaht = parseFloat(document.getElementById('goldPricePerBaht').value) || 44000;
+      state.settings.hawlStartDate = document.getElementById('hawlStartDate').value;
+      saveState();
+      render();
+    }
+
+    function toggleMonthlyHistoryCard() {
+      const card = document.getElementById('monthlyHistoryCard');
+      const nextState = !card.classList.contains('open');
+      setHistoryCardOpen(nextState);
+      state.settings.historyCardOpen = nextState;
+      saveState();
+    }
+
+    function setHistoryCardOpen(isOpen) {
+      const card = document.getElementById('monthlyHistoryCard');
+      const btn = document.getElementById('toggleHistoryBtn');
+      if (isOpen) {
+        card.classList.add('open');
+        btn.textContent = '▲ พับเก็บ';
+      } else {
+        card.classList.remove('open');
+        btn.textContent = '▼ เปิดดู';
+      }
+    }
+
+    function toggleGoldSetting() {
+      const box = document.getElementById('goldSettingBox');
+      box.style.display = box.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function addTransaction({ date, wallet, type, category, amount, note }) {
+      const tx = {
+        id: Date.now() + Math.floor(Math.random() * 1000),
+        date,
+        wallet,
+        type,
+        category,
+        amount,
+        note,
+        purified: false
+      };
+      state.transactions.unshift(tx);
+      saveState();
+      render();
+
+      if (state.settings.autoDua) {
+        if (type === 'HALAL_INCOME') showDuaByKey('WELCOME_INCOME');
+        else if (category.includes('ซะกาต') || category.includes('เศาะดะเกาะฮ์')) showDuaByKey('CHARITY');
+        else if (category.includes('หนี้สิน')) showDuaByKey('DEBT');
+        else if (type === 'NON_HALAL') showDuaByKey('PURIFY');
+      }
+    }
+
+    function openWalletModal(walletKey) {
+      activeWalletModal = walletKey;
+      document.getElementById('walletModalTitle').textContent = WALLET_LABELS[walletKey] || 'กระเป๋าเงิน';
+      document.getElementById('wqAmount').value = '';
+      document.getElementById('wqNote').value = '';
+
+      const stdFields = document.getElementById('walletStandardFields');
+      if (walletKey === 'RIBA') {
+        stdFields.style.display = 'none';
+        document.getElementById('walletModalDesc').textContent = 'ยอดดอกเบี้ยรอคัดออก (ห้ามใช้ส่วนตัว)';
+      } else {
+        stdFields.style.display = 'grid';
+        document.getElementById('walletModalDesc').textContent = 'ยอดเงินฮาลาลคงเหลือในกระเป๋านี้';
+        document.getElementById('wqDirection').value = 'OUT';
+        updateWalletQuickCategories();
+      }
+
+      refreshWalletModalContent();
+      document.getElementById('walletModal').classList.add('open');
+    }
+
+    function updateWalletQuickCategories() {
+      const dir = document.getElementById('wqDirection').value;
+      const catSelect = document.getElementById('wqCategory');
+      catSelect.innerHTML = '';
+      const pool = dir === 'IN'
+        ? CATEGORIES.HALAL_INCOME
+        : [...CATEGORIES.EXPENSE_BASIC, ...CATEGORIES.EXPENSE_OBLIGATION, ...CATEGORIES.EXPENSE_EXTRA];
+      pool.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c;
+        opt.textContent = c;
+        catSelect.appendChild(opt);
+      });
+    }
+
+    document.getElementById('walletQuickForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const amount = parseFloat(document.getElementById('wqAmount').value);
+      const note = document.getElementById('wqNote').value.trim();
+      if (!amount || amount <= 0) return;
+
+      const todayStr = new Date().toISOString().slice(0, 10);
+
+      if (activeWalletModal === 'RIBA') {
+        addTransaction({
+          date: todayStr,
+          wallet: 'BANK',
+          type: 'NON_HALAL',
+          category: 'ดอกเบี้ยเงินฝากธนาคาร',
+          amount,
+          note
+        });
+      } else {
+        const dir = document.getElementById('wqDirection').value;
+        const category = document.getElementById('wqCategory').value;
+        let type = 'HALAL_INCOME';
+        if (dir === 'OUT') {
+          if (CATEGORIES.EXPENSE_OBLIGATION.includes(category)) type = 'EXPENSE_OBLIGATION';
+          else if (CATEGORIES.EXPENSE_EXTRA.includes(category)) type = 'EXPENSE_EXTRA';
+          else type = 'EXPENSE_BASIC';
+        }
+        addTransaction({
+          date: todayStr,
+          wallet: activeWalletModal,
+          type,
+          category,
+          amount,
+          note
+        });
+      }
+
+      document.getElementById('wqAmount').value = '';
+      document.getElementById('wqNote').value = '';
+      refreshWalletModalContent();
+    });
+
+    function purifyRibaFromModal() {
+      let hasRiba = false;
+      state.transactions.forEach(tx => {
+        if (tx.type === 'NON_HALAL' && !tx.purified) {
+          tx.purified = true;
+          hasRiba = true;
+        }
+      });
+      if (hasRiba) {
+        saveState();
+        render();
+        refreshWalletModalContent();
+        showDuaByKey('PURIFY');
+      }
+    }
+
+    function refreshWalletModalContent() {
+      const totals = computeTotals();
+      const balEl = document.getElementById('walletModalBalance');
+      const purifyBtn = document.getElementById('walletPurifyBtn');
+      const listEl = document.getElementById('walletTxList');
+
+      if (activeWalletModal === 'RIBA') {
+        balEl.textContent = formatTHB(totals.ribaHold);
+        balEl.style.color = 'var(--danger)';
+        purifyBtn.style.display = totals.ribaHold > 0 ? 'inline-flex' : 'none';
+      } else {
+        balEl.textContent = formatTHB(totals.wallets[activeWalletModal] || 0);
+        balEl.style.color = 'var(--emerald-900)';
+        purifyBtn.style.display = 'none';
+      }
+
+      const walletTx = state.transactions.filter(tx => {
+        if (activeWalletModal === 'RIBA') return tx.type === 'NON_HALAL';
+        return tx.type !== 'NON_HALAL' && (tx.wallet || 'BANK') === activeWalletModal;
+      });
+
+      listEl.innerHTML = '';
+      if (walletTx.length === 0) {
+        listEl.innerHTML = '<p style="text-align:center; color:var(--text-muted); padding:14px; font-size:0.82rem;">ยังไม่มีรายการในกระเป๋านี้</p>';
+        return;
+      }
+
+      walletTx.forEach(tx => {
+        const div = document.createElement('div');
+        div.className = 'tx-item';
+        const isIn = tx.type === 'HALAL_INCOME';
+        const isRiba = tx.type === 'NON_HALAL';
+        const sign = isRiba ? (tx.purified ? '✓' : '!') : (isIn ? '+' : '-');
+        const color = isRiba ? 'var(--danger)' : (isIn ? 'var(--emerald-800)' : 'var(--text-main)');
+
+        div.innerHTML = `
+          <div style="min-width:0;">
+            <div style="font-weight:600; font-size:0.84rem; overflow:hidden; text-overflow:ellipsis;">${tx.category} ${isRiba && tx.purified ? '<span style="font-size:0.7rem; color:var(--warning);">(ชำระล้างแล้ว)</span>' : ''}</div>
+            <div style="font-size:0.72rem; color:var(--text-muted);">${tx.date} ${tx.note ? '• ' + tx.note : ''}</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+            <strong style="color:${color}; font-size:0.86rem;">${sign}${formatTHB(tx.amount)}</strong>
+            <button type="button" onclick="deleteTx(${tx.id}); refreshWalletModalContent();" style="background:none; border:none; color:#999; cursor:pointer;">🗑️</button>
+          </div>
+        `;
+        listEl.appendChild(div);
+      });
+    }
+
+    function deleteTx(id) {
+      state.transactions = state.transactions.filter(t => t.id !== id);
+      saveState();
+      render();
+    }
+
+    function clearAllData() {
+      if (confirm('ยืนยันการล้างข้อมูลรายการทั้งหมดในเครื่องนี้หรือไม่?')) {
+        state.transactions = [];
+        saveState();
+        render();
+      }
+    }
+
+    function formatTHB(num) {
+      return '฿' + Number(num || 0).toLocaleString('th-TH', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+    }
+
+    function openCalcModal(targetId) {
+      calcTargetInputId = targetId || 'wqAmount';
+      const targetEl = document.getElementById(calcTargetInputId);
+      const existingVal = targetEl ? targetEl.value : '';
+      if (existingVal) {
+        calcExpression = String(existingVal);
+        calcLastVal = parseFloat(existingVal) || 0;
+        document.getElementById('calcExpr').textContent = calcExpression;
+        document.getElementById('calcDisplay').textContent = Number(calcLastVal).toLocaleString('th-TH', { maximumFractionDigits: 4 });
+      } else {
+        calcClear();
+      }
+      document.getElementById('calcModal').classList.add('open');
+    }
+
+    function calcInput(val) {
+      if (val === '%') {
+        calcEvaluate();
+        calcLastVal = calcLastVal / 100;
+        calcExpression = String(calcLastVal);
+        document.getElementById('calcExpr').textContent = calcExpression;
+        document.getElementById('calcDisplay').textContent = Number(calcLastVal).toLocaleString('th-TH', { maximumFractionDigits: 4 });
+        return;
+      }
+      const ops = ['+', '-', '*', '/'];
+      const lastChar = calcExpression.slice(-1);
+      if (ops.includes(val) && ops.includes(lastChar)) {
+        calcExpression = calcExpression.slice(0, -1) + val;
+      } else {
+        calcExpression += val;
+      }
+      document.getElementById('calcExpr').textContent = calcExpression.replace(/\*/g, '×').replace(/\//g, '÷') || '0';
+      tryPreviewCalc();
+    }
+
+    function tryPreviewCalc() {
+      try {
+        const sanitized = calcExpression.replace(/[^0-9+\-*/.]/g, '');
+        if (!sanitized || ['+', '-', '*', '/'].includes(sanitized.slice(-1))) return;
+        const res = Function('"use strict";return (' + sanitized + ')')();
+        if (isFinite(res)) {
+          calcLastVal = Math.round(res * 10000) / 10000;
+          document.getElementById('calcDisplay').textContent = Number(calcLastVal).toLocaleString('th-TH', { maximumFractionDigits: 4 });
+        }
+      } catch (e) {}
+    }
+
+    function calcEvaluate() {
+      try {
+        const sanitized = calcExpression.replace(/[^0-9+\-*/.]/g, '');
+        if (!sanitized) return;
+        const res = Function('"use strict";return (' + sanitized + ')')();
+        if (isFinite(res)) {
+          calcLastVal = Math.round(res * 100) / 100;
+          calcExpression = String(calcLastVal);
+          document.getElementById('calcExpr').textContent = calcExpression;
+          document.getElementById('calcDisplay').textContent = Number(calcLastVal).toLocaleString('th-TH', { maximumFractionDigits: 2 });
+        }
+      } catch (e) {
+        document.getElementById('calcDisplay').textContent = 'รูปแบบไม่ถูกต้อง';
+      }
+    }
+
+    function calcBackspace() {
+      calcExpression = calcExpression.slice(0, -1);
+      document.getElementById('calcExpr').textContent = calcExpression.replace(/\*/g, '×').replace(/\//g, '÷') || '0';
+      if (!calcExpression) {
+        calcLastVal = 0;
+        document.getElementById('calcDisplay').textContent = '0';
+      } else {
+        tryPreviewCalc();
+      }
+    }
+
+    function calcClear() {
+      calcExpression = '';
+      calcLastVal = 0;
+      document.getElementById('calcExpr').textContent = '0';
+      document.getElementById('calcDisplay').textContent = '0';
+    }
+
+    function applyCalcToAmount() {
+      calcEvaluate();
+      if (calcLastVal > 0 && calcTargetInputId) {
+        const targetEl = document.getElementById(calcTargetInputId);
+        if (targetEl) targetEl.value = calcLastVal;
+      }
+      closeModal('calcModal');
+    }
+
+    function computeTotals() {
+      let halalIncome = 0;
+      let halalExpense = 0;
+      let ribaHold = 0;
+      let monthlyObligation = 0;
+      const wallets = { CASH: 0, BANK: 0, SAVINGS: 0 };
+      const currentMonth = new Date().toISOString().slice(0, 7);
+
+      state.transactions.forEach(tx => {
+        const w = tx.wallet || 'BANK';
+        if (tx.type === 'HALAL_INCOME') {
+          halalIncome += tx.amount;
+          wallets[w] = (wallets[w] || 0) + tx.amount;
+        } else if (tx.type === 'NON_HALAL') {
+          if (!tx.purified) ribaHold += tx.amount;
+        } else {
+          halalExpense += tx.amount;
+          wallets[w] = (wallets[w] || 0) - tx.amount;
+          if (tx.date && tx.date.startsWith(currentMonth)) {
+            if (tx.type === 'EXPENSE_OBLIGATION' || tx.type === 'EXPENSE_BASIC') {
+              monthlyObligation += tx.amount;
+            }
+          }
+        }
+      });
+
+      const netHalal = Math.max(0, halalIncome - halalExpense);
+      return { halalIncome, halalExpense, ribaHold, monthlyObligation, wallets, netHalal };
+    }
+
+    function render() {
+      const totals = computeTotals();
+      const selectedMonth = document.getElementById('filterMonth').value;
+      const filterType = document.getElementById('filterType').value;
+      const filterSearch = document.getElementById('filterSearch').value.trim().toLowerCase();
+
+      let mIncome = 0;
+      let mExpense = 0;
+      let mCatOb = 0;
+      let mCatBa = 0;
+      let mCatEx = 0;
+
+      state.transactions.forEach(tx => {
+        if (!selectedMonth || (tx.date && tx.date.startsWith(selectedMonth))) {
+          if (tx.type === 'HALAL_INCOME') {
+            mIncome += tx.amount;
+          } else if (tx.type.startsWith('EXPENSE_')) {
+            mExpense += tx.amount;
+            if (tx.type === 'EXPENSE_OBLIGATION') mCatOb += tx.amount;
+            else if (tx.type === 'EXPENSE_BASIC') mCatBa += tx.amount;
+            else if (tx.type === 'EXPENSE_EXTRA') mCatEx += tx.amount;
+          }
+        }
+      });
+
+      document.getElementById('walletCashDisplay').textContent = formatTHB(totals.wallets.CASH);
+      document.getElementById('walletBankDisplay').textContent = formatTHB(totals.wallets.BANK);
+      document.getElementById('walletSavingsDisplay').textContent = formatTHB(totals.wallets.SAVINGS);
+      document.getElementById('walletRibaDisplay').textContent = formatTHB(totals.ribaHold);
+
+      const mNet = mIncome - mExpense;
+      document.getElementById('pillIncome').textContent = `รับ: ${formatTHB(mIncome)}`;
+      document.getElementById('pillExpense').textContent = `จ่าย: ${formatTHB(mExpense)}`;
+      document.getElementById('pillNet').textContent = `คงเหลือ: ${formatTHB(mNet)}`;
+
+      document.getElementById('mIncomeDisplay').textContent = formatTHB(mIncome);
+      document.getElementById('mExpenseDisplay').textContent = formatTHB(mExpense);
+      document.getElementById('mNetDisplay').textContent = formatTHB(mNet);
+
+      const obPct = mExpense > 0 ? Math.round((mCatOb / mExpense) * 100) : 0;
+      const baPct = mExpense > 0 ? Math.round((mCatBa / mExpense) * 100) : 0;
+      const exPct = mExpense > 0 ? Math.round((mCatEx / mExpense) * 100) : 0;
+
+      document.getElementById('catObAmt').textContent = `${formatTHB(mCatOb)} (${obPct}%)`;
+      document.getElementById('catBaAmt').textContent = `${formatTHB(mCatBa)} (${baPct}%)`;
+      document.getElementById('catExAmt').textContent = `${formatTHB(mCatEx)} (${exPct}%)`;
+
+      document.getElementById('catObBar').style.width = obPct + '%';
+      document.getElementById('catBaBar').style.width = baPct + '%';
+      document.getElementById('catExBar').style.width = exPct + '%';
+
+      const goldPerBaht = state.settings.goldPricePerBaht || 44000;
+      const nisabTarget = (85 / 15.244) * goldPerBaht;
+      const nisabRatio = Math.min(100, (totals.netHalal / nisabTarget) * 100);
+      const isAboveNisab = totals.netHalal >= nisabTarget;
+      const zakatDue = isAboveNisab ? totals.netHalal * 0.025 : 0;
+
+      document.getElementById('netHalalDisplay').textContent = formatTHB(totals.netHalal);
+      document.getElementById('zakatDueDisplay').textContent = formatTHB(zakatDue);
+      document.getElementById('ribaHoldDisplay').textContent = formatTHB(totals.ribaHold);
+      document.getElementById('monthlyObligationDisplay').textContent = formatTHB(totals.monthlyObligation);
+
+      document.getElementById('nisabTargetDisplay').textContent = formatTHB(nisabTarget);
+      document.getElementById('nisabPercentDisplay').textContent = nisabRatio.toFixed(1) + '%';
+      document.getElementById('nisabProgressBar').style.width = nisabRatio + '%';
+
+      const badge = document.getElementById('statusBadge');
+      const advice = document.getElementById('statusAdvice');
+      if (isAboveNisab) {
+        badge.textContent = 'ถึงเกณฑ์นิศอบ (ติดตามซะกาต)';
+        advice.textContent = 'ทรัพย์สินฮาลาลสุทธิเกินเกณฑ์ทองคำ 85 กรัม หากครบ 354 วัน ต้องจ่ายซะกาต 2.5%';
+        document.getElementById('nisabStatusText').textContent = 'ถึงเกณฑ์ขั้นต่ำแล้ว (2.5%)';
+      } else if (totals.netHalal > 0 && totals.netHalal >= totals.monthlyObligation) {
+        badge.textContent = 'พอเพียงและกำลังสร้างฐานะ';
+        advice.textContent = 'รายรับครอบคลุมปัจจัยพื้นฐานแล้ว เน้นออมสำรองฉุกเฉินและรักษาวินัยการให้';
+        document.getElementById('nisabStatusText').textContent = 'ยังไม่ถึงเกณฑ์ขั้นต่ำ (นิศอบ)';
+      } else {
+        badge.textContent = 'รัดเข็มขัด / ดูแลปัจจัยพื้นฐาน';
+        advice.textContent = 'เน้นจัดสรรให้ปัจจัยพื้นฐานจำเป็นและภาระครอบครัวก่อน ลดรายจ่ายเสริมชั่วคราว';
+        document.getElementById('nisabStatusText').textContent = 'ยังไม่ถึงเกณฑ์ขั้นต่ำ (นิศอบ)';
+      }
+
+      const hawlInfo = document.getElementById('hawlInfoText');
+      if (state.settings.hawlStartDate) {
+        const start = new Date(state.settings.hawlStartDate);
+        const due = new Date(start.getTime() + 354 * 24 * 60 * 60 * 1000);
+        const diffDays = Math.ceil((due - new Date()) / (1000 * 60 * 60 * 24));
+        hawlInfo.innerHTML = `เริ่มนับรอบปี: <strong>${state.settings.hawlStartDate}</strong> | ครบ 354 วัน: <strong>${due.toISOString().slice(0,10)}</strong> (${diffDays > 0 ? 'เหลืออีก ' + diffDays + ' วัน' : 'ครบกำหนดแล้ว!'})`;
+      }
+
+      const filteredTx = state.transactions.filter(tx => {
+        if (selectedMonth && (!tx.date || !tx.date.startsWith(selectedMonth))) return false;
+        if (filterType === 'HALAL_INCOME' && tx.type !== 'HALAL_INCOME') return false;
+        if (filterType === 'NON_HALAL' && tx.type !== 'NON_HALAL') return false;
+        if (filterType === 'EXPENSE_ALL' && !tx.type.startsWith('EXPENSE_')) return false;
+        if (filterSearch) {
+          const hay = `${tx.category} ${tx.note || ''}`.toLowerCase();
+          if (!hay.includes(filterSearch)) return false;
+        }
+        return true;
+      });
+
+      const list = document.getElementById('txList');
+      list.innerHTML = '';
+      if (filteredTx.length === 0) {
+        list.innerHTML = '<p style="text-align:center; color:var(--text-muted); padding:16px; font-size:0.82rem;">ไม่พบรายการในเงื่อนไขที่เลือก</p>';
+        return;
+      }
+
+      filteredTx.forEach(tx => {
+        const item = document.createElement('div');
+        item.className = 'tx-item';
+
+        let badgeClass = 'badge-expense';
+        let badgeText = 'รายจ่าย';
+        let sign = '-';
+        let color = 'var(--text-main)';
+
+        if (tx.type === 'HALAL_INCOME') {
+          badgeClass = 'badge-halal';
+          badgeText = 'รายรับฮาลาล';
+          sign = '+';
+          color = 'var(--emerald-800)';
+        } else if (tx.type === 'NON_HALAL') {
+          badgeClass = tx.purified ? 'badge-purify' : 'badge-riba';
+          badgeText = tx.purified ? 'ชำระล้างออกแล้ว' : 'ดอกเบี้ยต้องคัดออก';
+          sign = '!';
+          color = 'var(--danger)';
+        }
+
+        const wLabel = tx.type === 'NON_HALAL' ? '⚠️ พักคัดออก' : (WALLET_LABELS[tx.wallet || 'BANK'] || '🏦 บัญชีหมุนเวียน');
+
+        item.innerHTML = `
+          <div style="min-width:0;">
+            <span class="tx-badge ${badgeClass}">${badgeText}</span>
+            <span class="wallet-tag">${wLabel}</span>
+            <div style="font-weight:600; font-size:0.85rem; overflow:hidden; text-overflow:ellipsis;">${tx.category}</div>
+            <div style="font-size:0.72rem; color:var(--text-muted);">${tx.date} ${tx.note ? '• ' + tx.note : ''}</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+            <div class="tx-amount" style="color:${color};">${sign}${formatTHB(tx.amount)}</div>
+            <button type="button" onclick="deleteTx(${tx.id})" title="ลบรายการ" style="background:none; border:none; color:#999; cursor:pointer; font-size:0.9rem;">🗑️</button>
+          </div>
+        `;
+        list.appendChild(item);
+      });
+    }
+
+    function showDuaByKey(key) {
+      const duaObj = DUAS[key] || DUAS.WELCOME_INCOME;
+      currentDuaObj = duaObj;
+      document.getElementById('duaModalTitle').textContent = duaObj.title;
+      document.getElementById('duaArabic').textContent = duaObj.arabic;
+      document.getElementById('duaTranslit').textContent = duaObj.translit;
+      document.getElementById('duaMeaning').textContent = duaObj.meaning;
+      document.getElementById('duaModal').classList.add('open');
+    }
+
+    function openDuaLibrary() { showDuaByKey('WELCOME_INCOME'); }
+
+    function copyCurrentDua() {
+      const text = `${currentDuaObj.title}\n${currentDuaObj.arabic}\n${currentDuaObj.translit}\nความหมาย: ${currentDuaObj.meaning}`;
+      navigator.clipboard.writeText(text);
+      alert('คัดลอกบทดุอาอ์เรียบร้อยแล้วครับ');
+    }
+
+    function openBackupModal() { document.getElementById('backupModal').classList.add('open'); }
+    function openGuideModal() { document.getElementById('guideModal').classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `barakah-backup-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (imported && Array.isArray(imported.transactions)) {
+            state = imported;
+            saveState();
+            init();
+            closeModal('backupModal');
+            alert('กู้คืนข้อมูลสำเร็จเรียบร้อยครับ');
+          } else {
+            alert('รูปแบบไฟล์สำรองไม่ถูกต้อง');
+          }
+        } catch (err) {
+          alert('ไม่สามารถอ่านไฟล์สำรองได้');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function exportCSV() {
+      const rows = [['วันที่', 'กระเป๋าเงิน', 'ประเภท', 'หมวดหมู่', 'จำนวนเงิน', 'บันทึกเพิ่มเติม', 'สถานะชำระล้าง']];
+      state.transactions.forEach(tx => {
+        rows.push([
+          tx.date,
+          tx.type === 'NON_HALAL' ? 'พักคัดออก' : (WALLET_LABELS[tx.wallet || 'BANK'] || 'บัญชีหมุนเวียน'),
+          tx.type,
+          tx.category,
+          tx.amount,
+          `"${(tx.note || '').replace(/"/g, '""')}"`,
+          tx.purified ? 'ชำระล้างแล้ว' : '-'
+        ]);
+      });
+      const csvContent = '\uFEFF' + rows.map(r => r.join(',')).join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `barakah-finance-${new Date().toISOString().slice(0,10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    init();
+  </script>
+</body>
+</html>

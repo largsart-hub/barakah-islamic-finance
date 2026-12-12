@@ -1,0 +1,9 @@
+{
+  "name": "บะเราะกะฮ์ - บัญชีการเงินอิสลาม",
+  "short_name": "บะเราะกะฮ์",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#faf8f2",
+  "theme_color": "#063729",
+  "orientation": "any"
+}
