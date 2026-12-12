@@ -221,7 +221,7 @@
       background: var(--card-bg);
       border: 1.5px solid var(--border);
       border-radius: 12px;
-      padding: 10px 10px;
+      padding: 10px;
       min-height: 74px;
       display: flex;
       flex-direction: column;
@@ -629,6 +629,7 @@
     .badge-expense { background: #eef2ff; color: #3730a3; }
     .badge-purify { background: var(--warning-bg); color: var(--warning); }
     .badge-zakat { background: #ecfdf5; color: #065f46; }
+    .badge-transfer { background: #f3f4f6; color: #374151; }
 
     .wallet-tag {
       display: inline-block;
@@ -894,6 +895,7 @@
               <option value="ALL">ทุกประเภท</option>
               <option value="HALAL_INCOME">เฉพาะรายรับฮาลาล</option>
               <option value="EXPENSE_ALL">เฉพาะรายจ่ายทั้งหมด</option>
+              <option value="TRANSFER">เฉพาะย้ายเงินระหว่างกระเป๋า</option>
               <option value="ZAKAT_BOX">เฉพาะกล่องซะกาต</option>
               <option value="NON_HALAL">เฉพาะดอกเบี้ย/คัดออก</option>
             </select>
@@ -992,6 +994,10 @@
             </div>
           </div>
 
+          <div id="mDeductionInfo" style="font-size:0.74rem; color:var(--text-muted); background:#fff; border:1px solid var(--border); border-radius:8px; padding:7px 9px; margin-bottom:10px; line-height:1.4;">
+            คัดแยกดอกเบี้ยเดือนนี้: <strong>฿0</strong> • กันเข้ากล่องซะกาต: <strong>฿0</strong>
+          </div>
+
           <div class="bar-row">
             <div class="bar-label">
               <span>1. ภาระศาสนา/ครอบครัว</span>
@@ -1077,11 +1083,16 @@
               <select id="wqDirection" onchange="updateWalletQuickCategories()">
                 <option value="IN">รับเงินเข้า (+)</option>
                 <option value="OUT">จ่ายเงินออก (-)</option>
+                <option value="TRANSFER">ย้ายเงินไปกระเป๋าอื่น (⇄)</option>
               </select>
             </div>
-            <div class="form-group">
+            <div class="form-group" id="wqCatGroup">
               <label>หมวดหมู่</label>
               <select id="wqCategory"></select>
+            </div>
+            <div class="form-group" id="wqTransferGroup" style="display:none;">
+              <label>ย้ายไปกระเป๋าปลายทาง</label>
+              <select id="wqTransferTarget"></select>
             </div>
           </div>
 
@@ -1094,13 +1105,18 @@
               </div>
             </div>
             <div class="form-group">
-              <label>บันทึกสั้นๆ</label>
-              <input type="text" id="wqNote" placeholder="เช่น กันซะกาตประจำเดือน หรือบัญชีต้นทาง" />
+              <label>วันที่ทำรายการ</label>
+              <input type="date" id="wqDate" required />
             </div>
           </div>
 
+          <div class="form-group">
+            <label>บันทึกสั้นๆ (ไม่บังคับ)</label>
+            <input type="text" id="wqNote" placeholder="เช่น ค่าอาหาร, กดเงินสดจากตู้, หรือรายละเอียดเพิ่มเติม" />
+          </div>
+
           <button type="submit" class="btn btn-emerald" id="walletSubmitBtn" style="width:100%; justify-content:center; padding:8px;">
-            + บันทึกลงกระเป๋านี้
+            + บันทึกรายการ
           </button>
         </form>
 
@@ -1210,9 +1226,9 @@
         <button type="button" onclick="closeModal('guideModal')" style="background:none; border:none; color:#fff; font-size:1.15rem; cursor:pointer;">✕</button>
       </div>
       <div class="modal-body" style="font-size:0.84rem; display:flex; flex-direction:column; gap:8px;">
-        <p><strong>1. กดดูสรุปรายเดือน:</strong> แตะที่กล่อง "📊 สรุปรายเดือน" ในแถวกระเป๋าเงินเพื่อดูยอดรับ จ่าย คงเหลือสุทธิ และสัดส่วนรายจ่ายทั้ง 3 หมวดได้ทันที</p>
-        <p><strong>2. แยกเงินออมฮาลาล กับ กล่องซะกาต:</strong> "🕌 เงินออมฮาลาล" ใช้เก็บเงินออมส่วนตัว ส่วน "🤲 กล่องซะกาต" แยกไว้สำหรับกันยอดรอจ่ายซะกาตและบันทึกการจ่ายออกให้ผู้มีสิทธิ์</p>
-        <p><strong>3. หมายเหตุ:</strong> ตัวเลขซะกาตเป็นการประเมินเบื้องต้นจากเกณฑ์ทองคำ 85 กรัม ควรตรวจสอบรายละเอียดเฉพาะกรณีกับผู้รู้เพิ่มเติม</p>
+        <p><strong>1. ย้ายเงินระหว่างกระเป๋า:</strong> หากถอนเงินสดจากบัญชีหมุนเวียนหรือย้ายเงินไปออม ให้เลือกเมนู <strong>"ย้ายเงินไปกระเป๋าอื่น (⇄)"</strong> เพื่อให้ยอดกระเป๋าอัปเดตโดยไม่นับซ้ำเป็นรายรับ-รายจ่าย</p>
+        <p><strong>2. คัดแยกดอกเบี้ย:</strong> แตะที่ <strong>"⚠️ กล่องดอกเบี้ยต้องคัดออก"</strong> ระบบจะหักยอดดอกเบี้ยออกจากบัญชีต้นทางมาพักรอจ่ายออกสาธารณะ</p>
+        <p><strong>3. กดดูสรุปรายเดือน:</strong> แตะที่กล่อง <strong>"📊 สรุปรายเดือน"</strong> เพื่อดูยอดรับ จ่าย คงเหลือสุทธิ ยอดคัดออก และสัดส่วนรายจ่าย 3 หมวดได้ทันที</p>
       </div>
     </div>
   </div>
@@ -1230,12 +1246,12 @@
     };
 
     const CATEGORIES = {
-      HALAL_INCOME: ['เงินเดือน/ค่าจ้าง', 'กำไรค้าขายฮาลาล', 'รายได้เสริมสุจริต', 'เงินปันผล/กำไรมุฎอเราะบะฮ์'],
+      HALAL_INCOME: ['เงินเดือน/ค่าจ้าง', 'กำไรค้าขายฮาลาล', 'รายได้เสริมสุจริต', 'เงินปันผล/กำไรมุฎอเราะบะฮ์', 'กำไร/ปันผลจากการลงทุนฮาลาล', 'เงินช่วยเหลือ/สมทบค่าใช้จ่าย'],
       SAVINGS_IN: ['ออมฮาลาลระยะยาว', 'ออมเพื่อฮัจญ์/อุมเราะฮ์'],
       NON_HALAL: ['ดอกเบี้ยเงินฝากธนาคาร', 'รายรับไม่สะอาดต้องคัดออก'],
       EXPENSE_OBLIGATION: ['นาฟาเกาะฮ์ (เลี้ยงดูครอบครัว/บุตร/พ่อแม่)', 'จ่ายซะกาต', 'เศาะดะเกาะฮ์ (ทำบุญ/บริจาค)', 'ชำระหนี้สิน'],
       EXPENSE_BASIC: ['อาหารและเครื่องดื่มฮาลาล', 'ที่พักอาศัย/ค่าน้ำ/ค่าไฟ', 'เดินทางและค่าน้ำมันทำงาน', 'สุขภาพและการศึกษา'],
-      EXPENSE_EXTRA: ['พักผ่อนกับครอบครัว', 'ของใช้ส่วนตัวที่อนุญาต', 'ออมเพื่อฮัจญ์/อุมเราะฮ์']
+      EXPENSE_EXTRA: ['ลงทุนฮาลาล / มุฎอเราะบะฮ์', 'พักผ่อนกับครอบครัว', 'ของใช้ส่วนตัวที่อนุญาต', 'ออมเพื่อฮัจญ์/อุมเราะฮ์']
     };
 
     const DUAS = {
@@ -1281,6 +1297,12 @@
     let calcExpression = '';
     let calcLastVal = 0;
 
+    function getLocalTodayStr() {
+      const now = new Date();
+      const offsetMs = now.getTimezoneOffset() * 60000;
+      return new Date(now.getTime() - offsetMs).toISOString().slice(0, 10);
+    }
+
     function init() {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
@@ -1290,8 +1312,7 @@
       }
       state.settings = state.settings || {};
 
-      const now = new Date();
-      const currentMonthStr = now.toISOString().slice(0, 7);
+      const currentMonthStr = getLocalTodayStr().slice(0, 7);
       document.getElementById('filterMonth').value = currentMonthStr;
       document.getElementById('modalSummaryMonth').value = currentMonthStr;
       document.getElementById('goldPricePerBaht').value = state.settings.goldPricePerBaht || 44000;
@@ -1320,7 +1341,7 @@
     }
 
     function openMonthlySummaryModal() {
-      document.getElementById('modalSummaryMonth').value = document.getElementById('filterMonth').value || new Date().toISOString().slice(0, 7);
+      document.getElementById('modalSummaryMonth').value = document.getElementById('filterMonth').value || getLocalTodayStr().slice(0, 7);
       render();
       document.getElementById('monthlySummaryModal').classList.add('open');
     }
@@ -1356,6 +1377,7 @@
     }
 
     function addTransaction({ date, wallet, sourceWallet = null, type, category, amount, note }) {
+      const cleanAmt = Math.round(Number(amount) * 100) / 100;
       const tx = {
         id: Date.now() + Math.floor(Math.random() * 1000),
         date,
@@ -1363,7 +1385,7 @@
         sourceWallet,
         type,
         category,
-        amount,
+        amount: cleanAmt,
         note,
         purified: false
       };
@@ -1384,6 +1406,7 @@
       document.getElementById('walletModalTitle').textContent = WALLET_LABELS[walletKey] || 'กระเป๋าเงิน';
       document.getElementById('wqAmount').value = '';
       document.getElementById('wqNote').value = '';
+      document.getElementById('wqDate').value = getLocalTodayStr();
 
       const stdFields = document.getElementById('walletStandardFields');
       const ribaFields = document.getElementById('walletRibaFields');
@@ -1410,9 +1433,9 @@
       } else {
         stdFields.style.display = 'grid';
         formTitle.textContent = walletKey === 'SAVINGS'
-          ? '🕌 บันทึกออมฮาลาลหรือถอนใช้'
-          : '⚡ บันทึกรับ/จ่ายในกระเป๋านี้ทันที';
-        submitBtn.textContent = '+ บันทึกลงกระเป๋านี้';
+          ? '🕌 บันทึกออมฮาลาล ถอนใช้ หรือย้ายกระเป๋า'
+          : '⚡ บันทึกรับ/จ่าย/ย้ายเงินในกระเป๋านี้';
+        submitBtn.textContent = '+ บันทึกรายการ';
         document.getElementById('walletModalDesc').textContent = 'ยอดเงินฮาลาลคงเหลือในกระเป๋านี้';
         document.getElementById('wqDirection').value = walletKey === 'SAVINGS' ? 'IN' : 'OUT';
         updateWalletQuickCategories();
@@ -1441,7 +1464,28 @@
 
     function updateWalletQuickCategories() {
       const dir = document.getElementById('wqDirection').value;
+      const catGroup = document.getElementById('wqCatGroup');
+      const transferGroup = document.getElementById('wqTransferGroup');
       const catSelect = document.getElementById('wqCategory');
+      const transferSelect = document.getElementById('wqTransferTarget');
+
+      if (dir === 'TRANSFER') {
+        catGroup.style.display = 'none';
+        transferGroup.style.display = 'block';
+        transferSelect.innerHTML = '';
+        ['CASH', 'BANK', 'SAVINGS'].forEach(wKey => {
+          if (wKey !== activeWalletModal) {
+            const opt = document.createElement('option');
+            opt.value = wKey;
+            opt.textContent = WALLET_LABELS[wKey];
+            transferSelect.appendChild(opt);
+          }
+        });
+        return;
+      }
+
+      catGroup.style.display = 'block';
+      transferGroup.style.display = 'none';
       catSelect.innerHTML = '';
 
       let pool = [];
@@ -1464,15 +1508,14 @@
     document.getElementById('walletQuickForm').addEventListener('submit', function(e) {
       e.preventDefault();
       const amount = parseFloat(document.getElementById('wqAmount').value);
+      const txDate = document.getElementById('wqDate').value || getLocalTodayStr();
       const note = document.getElementById('wqNote').value.trim();
       if (!amount || amount <= 0) return;
-
-      const todayStr = new Date().toISOString().slice(0, 10);
 
       if (activeWalletModal === 'RIBA') {
         const srcWallet = document.getElementById('wqSourceWallet').value;
         addTransaction({
-          date: todayStr,
+          date: txDate,
           wallet: 'RIBA',
           sourceWallet: srcWallet,
           type: 'NON_HALAL',
@@ -1485,7 +1528,7 @@
         if (mode === 'RESERVE_FROM_WALLET') {
           const srcWallet = document.getElementById('wqZakatSourceWallet').value;
           addTransaction({
-            date: todayStr,
+            date: txDate,
             wallet: 'ZAKAT',
             sourceWallet: srcWallet,
             type: 'ZAKAT_IN',
@@ -1495,7 +1538,7 @@
           });
         } else {
           addTransaction({
-            date: todayStr,
+            date: txDate,
             wallet: 'ZAKAT',
             sourceWallet: null,
             type: 'ZAKAT_OUT',
@@ -1506,22 +1549,35 @@
         }
       } else {
         const dir = document.getElementById('wqDirection').value;
-        const category = document.getElementById('wqCategory').value;
-        let type = 'HALAL_INCOME';
-        if (dir === 'OUT') {
-          if (CATEGORIES.EXPENSE_OBLIGATION.includes(category)) type = 'EXPENSE_OBLIGATION';
-          else if (CATEGORIES.EXPENSE_EXTRA.includes(category)) type = 'EXPENSE_EXTRA';
-          else type = 'EXPENSE_BASIC';
+        if (dir === 'TRANSFER') {
+          const targetWallet = document.getElementById('wqTransferTarget').value;
+          addTransaction({
+            date: txDate,
+            wallet: targetWallet,
+            sourceWallet: activeWalletModal,
+            type: 'TRANSFER',
+            category: 'ย้ายเงินระหว่างกระเป๋า',
+            amount,
+            note
+          });
+        } else {
+          const category = document.getElementById('wqCategory').value;
+          let type = 'HALAL_INCOME';
+          if (dir === 'OUT') {
+            if (CATEGORIES.EXPENSE_OBLIGATION.includes(category)) type = 'EXPENSE_OBLIGATION';
+            else if (CATEGORIES.EXPENSE_EXTRA.includes(category)) type = 'EXPENSE_EXTRA';
+            else type = 'EXPENSE_BASIC';
+          }
+          addTransaction({
+            date: txDate,
+            wallet: activeWalletModal,
+            sourceWallet: null,
+            type,
+            category,
+            amount,
+            note
+          });
         }
-        addTransaction({
-          date: todayStr,
-          wallet: activeWalletModal,
-          sourceWallet: null,
-          type,
-          category,
-          amount,
-          note
-        });
       }
 
       document.getElementById('wqAmount').value = '';
@@ -1568,6 +1624,7 @@
       const walletTx = state.transactions.filter(tx => {
         if (activeWalletModal === 'RIBA') return tx.type === 'NON_HALAL';
         if (activeWalletModal === 'ZAKAT') return tx.type === 'ZAKAT_IN' || tx.type === 'ZAKAT_OUT';
+        if (tx.type === 'TRANSFER') return tx.wallet === activeWalletModal || tx.sourceWallet === activeWalletModal;
         if (tx.type === 'NON_HALAL' || tx.type === 'ZAKAT_IN') return tx.sourceWallet === activeWalletModal;
         return (tx.wallet || 'BANK') === activeWalletModal;
       });
@@ -1584,13 +1641,24 @@
         const isRiba = tx.type === 'NON_HALAL';
         const isZakatIn = tx.type === 'ZAKAT_IN';
         const isZakatOut = tx.type === 'ZAKAT_OUT';
+        const isTransfer = tx.type === 'TRANSFER';
         const isIn = tx.type === 'HALAL_INCOME';
 
         let sign = '-';
         let color = 'var(--text-main)';
         let labelText = tx.category;
 
-        if (isRiba) {
+        if (isTransfer) {
+          if (tx.wallet === activeWalletModal) {
+            sign = '+';
+            color = 'var(--emerald-800)';
+            labelText = `รับโอนจาก ${WALLET_LABELS[tx.sourceWallet] || ''}`;
+          } else {
+            sign = '-';
+            color = '#374151';
+            labelText = `ย้ายไป ${WALLET_LABELS[tx.wallet] || ''}`;
+          }
+        } else if (isRiba) {
           if (activeWalletModal === 'RIBA') {
             sign = tx.purified ? '✓' : '+';
             color = 'var(--danger)';
@@ -1648,7 +1716,8 @@
     }
 
     function formatTHB(num) {
-      return '฿' + Number(num || 0).toLocaleString('th-TH', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+      const rounded = Math.round(Number(num || 0) * 100) / 100;
+      return '฿' + rounded.toLocaleString('th-TH', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
     }
 
     function openCalcModal(targetId) {
@@ -1748,42 +1817,63 @@
       let zakatBox = 0;
       let monthlyObligation = 0;
       const wallets = { CASH: 0, BANK: 0, SAVINGS: 0 };
-      const currentMonth = new Date().toISOString().slice(0, 7);
+      const currentMonth = getLocalTodayStr().slice(0, 7);
 
       state.transactions.forEach(tx => {
+        const amt = Number(tx.amount || 0);
         const w = tx.wallet || 'BANK';
+
         if (tx.type === 'HALAL_INCOME') {
-          halalIncome += tx.amount;
-          wallets[w] = (wallets[w] || 0) + tx.amount;
+          halalIncome += amt;
+          wallets[w] = (wallets[w] || 0) + amt;
+        } else if (tx.type === 'TRANSFER') {
+          if (tx.sourceWallet && wallets[tx.sourceWallet] !== undefined) {
+            wallets[tx.sourceWallet] -= amt;
+          }
+          if (wallets[w] !== undefined) {
+            wallets[w] += amt;
+          }
         } else if (tx.type === 'NON_HALAL') {
-          if (!tx.purified) ribaHold += tx.amount;
+          if (!tx.purified) ribaHold += amt;
           if (tx.sourceWallet && tx.sourceWallet !== 'NONE' && wallets[tx.sourceWallet] !== undefined) {
-            wallets[tx.sourceWallet] -= tx.amount;
+            wallets[tx.sourceWallet] -= amt;
           }
         } else if (tx.type === 'ZAKAT_IN') {
-          zakatBox += tx.amount;
+          zakatBox += amt;
           if (tx.sourceWallet && tx.sourceWallet !== 'NONE' && wallets[tx.sourceWallet] !== undefined) {
-            wallets[tx.sourceWallet] -= tx.amount;
+            wallets[tx.sourceWallet] -= amt;
           }
         } else if (tx.type === 'ZAKAT_OUT') {
-          zakatBox -= tx.amount;
+          zakatBox -= amt;
           if (tx.date && tx.date.startsWith(currentMonth)) {
-            monthlyObligation += tx.amount;
+            monthlyObligation += amt;
           }
         } else {
-          halalExpense += tx.amount;
-          wallets[w] = (wallets[w] || 0) - tx.amount;
+          halalExpense += amt;
+          wallets[w] = (wallets[w] || 0) - amt;
           if (tx.date && tx.date.startsWith(currentMonth)) {
             if (tx.type === 'EXPENSE_OBLIGATION' || tx.type === 'EXPENSE_BASIC') {
-              monthlyObligation += tx.amount;
+              monthlyObligation += amt;
             }
           }
         }
       });
 
-      const walletSum = (wallets.CASH || 0) + (wallets.BANK || 0) + (wallets.SAVINGS || 0);
+      Object.keys(wallets).forEach(k => {
+        wallets[k] = Math.round(wallets[k] * 100) / 100;
+      });
+
+      const walletSum = Math.round(((wallets.CASH || 0) + (wallets.BANK || 0) + (wallets.SAVINGS || 0)) * 100) / 100;
       const netHalal = Math.max(0, walletSum);
-      return { halalIncome, halalExpense, ribaHold, zakatBox: Math.max(0, zakatBox), monthlyObligation, wallets, netHalal };
+      return {
+        halalIncome: Math.round(halalIncome * 100) / 100,
+        halalExpense: Math.round(halalExpense * 100) / 100,
+        ribaHold: Math.round(Math.max(0, ribaHold) * 100) / 100,
+        zakatBox: Math.round(Math.max(0, zakatBox) * 100) / 100,
+        monthlyObligation: Math.round(monthlyObligation * 100) / 100,
+        wallets,
+        netHalal
+      };
     }
 
     function render() {
@@ -1801,19 +1891,30 @@
       let mCatOb = 0;
       let mCatBa = 0;
       let mCatEx = 0;
+      let mRibaSeparated = 0;
+      let mZakatReserved = 0;
 
       state.transactions.forEach(tx => {
+        const amt = Number(tx.amount || 0);
         if (!selectedMonth || (tx.date && tx.date.startsWith(selectedMonth))) {
           if (tx.type === 'HALAL_INCOME') {
-            mIncome += tx.amount;
+            mIncome += amt;
+          } else if (tx.type === 'NON_HALAL') {
+            mRibaSeparated += amt;
+          } else if (tx.type === 'ZAKAT_IN') {
+            mZakatReserved += amt;
           } else if (tx.type.startsWith('EXPENSE_') || tx.type === 'ZAKAT_OUT') {
-            mExpense += tx.amount;
-            if (tx.type === 'EXPENSE_OBLIGATION' || tx.type === 'ZAKAT_OUT') mCatOb += tx.amount;
-            else if (tx.type === 'EXPENSE_BASIC') mCatBa += tx.amount;
-            else if (tx.type === 'EXPENSE_EXTRA') mCatEx += tx.amount;
+            mExpense += amt;
+            if (tx.type === 'EXPENSE_OBLIGATION' || tx.type === 'ZAKAT_OUT') mCatOb += amt;
+            else if (tx.type === 'EXPENSE_BASIC') mCatBa += amt;
+            else if (tx.type === 'EXPENSE_EXTRA') mCatEx += amt;
           }
         }
       });
+
+      mIncome = Math.round(mIncome * 100) / 100;
+      mExpense = Math.round(mExpense * 100) / 100;
+      const mNet = Math.round((mIncome - mExpense) * 100) / 100;
 
       document.getElementById('walletCashDisplay').textContent = formatTHB(totals.wallets.CASH);
       document.getElementById('walletBankDisplay').textContent = formatTHB(totals.wallets.BANK);
@@ -1821,7 +1922,6 @@
       document.getElementById('walletZakatDisplay').textContent = formatTHB(totals.zakatBox);
       document.getElementById('walletRibaDisplay').textContent = formatTHB(totals.ribaHold);
 
-      const mNet = mIncome - mExpense;
       document.getElementById('walletSummaryNetDisplay').textContent = formatTHB(mNet);
       document.getElementById('summaryChipSub').textContent = `รับ ${formatTHB(mIncome)} • จ่าย ${formatTHB(mExpense)}`;
 
@@ -1832,6 +1932,8 @@
       document.getElementById('mIncomeDisplay').textContent = formatTHB(mIncome);
       document.getElementById('mExpenseDisplay').textContent = formatTHB(mExpense);
       document.getElementById('mNetDisplay').textContent = formatTHB(mNet);
+      document.getElementById('mDeductionInfo').innerHTML =
+        `คัดแยกดอกเบี้ยเดือนนี้: <strong>${formatTHB(mRibaSeparated)}</strong> • กันเข้ากล่องซะกาต: <strong>${formatTHB(mZakatReserved)}</strong>`;
 
       const obPct = mExpense > 0 ? Math.round((mCatOb / mExpense) * 100) : 0;
       const baPct = mExpense > 0 ? Math.round((mCatBa / mExpense) * 100) : 0;
@@ -1887,6 +1989,7 @@
       const filteredTx = state.transactions.filter(tx => {
         if (selectedMonth && (!tx.date || !tx.date.startsWith(selectedMonth))) return false;
         if (filterType === 'HALAL_INCOME' && tx.type !== 'HALAL_INCOME') return false;
+        if (filterType === 'TRANSFER' && tx.type !== 'TRANSFER') return false;
         if (filterType === 'NON_HALAL' && tx.type !== 'NON_HALAL') return false;
         if (filterType === 'ZAKAT_BOX' && tx.type !== 'ZAKAT_IN' && tx.type !== 'ZAKAT_OUT') return false;
         if (filterType === 'EXPENSE_ALL' && !tx.type.startsWith('EXPENSE_') && tx.type !== 'ZAKAT_OUT') return false;
@@ -1918,6 +2021,11 @@
           badgeText = 'รายรับฮาลาล';
           sign = '+';
           color = 'var(--emerald-800)';
+        } else if (tx.type === 'TRANSFER') {
+          badgeClass = 'badge-transfer';
+          badgeText = 'ย้ายกระเป๋า';
+          sign = '⇄';
+          color = '#374151';
         } else if (tx.type === 'ZAKAT_IN') {
           badgeClass = 'badge-zakat';
           badgeText = 'กันเข้ากล่องซะกาต';
@@ -1935,8 +2043,8 @@
           color = 'var(--danger)';
         }
 
-        const wLabel = (tx.type === 'NON_HALAL' || tx.type === 'ZAKAT_IN')
-          ? (tx.sourceWallet && tx.sourceWallet !== 'NONE' ? `จาก ${WALLET_LABELS[tx.sourceWallet]} → ${WALLET_LABELS[tx.wallet]}` : WALLET_LABELS[tx.wallet])
+        const wLabel = (tx.type === 'NON_HALAL' || tx.type === 'ZAKAT_IN' || tx.type === 'TRANSFER')
+          ? (tx.sourceWallet && tx.sourceWallet !== 'NONE' ? `${WALLET_LABELS[tx.sourceWallet]} → ${WALLET_LABELS[tx.wallet]}` : WALLET_LABELS[tx.wallet])
           : (WALLET_LABELS[tx.wallet || 'BANK'] || '🏦 บัญชีหมุนเวียน / วาดีอะฮ์');
 
         item.innerHTML = `
@@ -1982,7 +2090,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `barakah-backup-${new Date().toISOString().slice(0,10)}.json`;
+      a.download = `barakah-backup-${getLocalTodayStr()}.json`;
       a.click();
       URL.revokeObjectURL(url);
     }
@@ -2029,7 +2137,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `barakah-finance-${new Date().toISOString().slice(0,10)}.csv`;
+      a.download = `barakah-finance-${getLocalTodayStr()}.csv`;
       a.click();
       URL.revokeObjectURL(url);
     }
