@@ -177,6 +177,20 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 3px;
+      cursor: pointer;
+      text-align: left;
+      font-family: 'Sarabun', sans-serif;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 7px 18px rgba(6, 35, 26, 0.18);
+    }
+
+    .stat-card:active {
+      transform: scale(0.98);
+      background-color: #fcfbf7;
     }
 
     .stat-card.gold { border-top-color: var(--gold-500); }
@@ -205,6 +219,16 @@
       color: var(--text-muted);
       line-height: 1.3;
     }
+
+    .stat-tap-hint {
+      font-size: 0.64rem;
+      color: var(--emerald-700);
+      font-weight: 600;
+      margin-top: 1px;
+    }
+
+    .stat-card.gold .stat-tap-hint { color: var(--gold-600); }
+    .stat-card.danger .stat-tap-hint { color: var(--danger); }
 
     .wallets-bar {
       display: grid;
@@ -787,29 +811,33 @@
       </header>
 
       <div class="summary-grid">
-        <div class="stat-card">
+        <button type="button" class="stat-card" onclick="openStatDrilldown('NET_HALAL')">
           <div class="stat-label">เงินฮาลาลสุทธิรวม (3 กระเป๋า)</div>
           <div class="stat-value" id="netHalalDisplay">฿0</div>
           <div class="stat-sub">เงินสด + หมุนเวียน + ออมฮาลาล</div>
-        </div>
+          <div class="stat-tap-hint">กดดูรายการ 3 กระเป๋า →</div>
+        </button>
 
-        <div class="stat-card gold">
+        <button type="button" class="stat-card gold" onclick="openStatDrilldown('ZAKAT_EST')">
           <div class="stat-label">ซะกาตประเมิน (2.5%/ปี)</div>
           <div class="stat-value" id="zakatDueDisplay">฿0</div>
           <div class="stat-sub" id="nisabStatusText">ยังไม่ถึงเกณฑ์ขั้นต่ำ (นิศอบ)</div>
-        </div>
+          <div class="stat-tap-hint">กดดูรายการซะกาต →</div>
+        </button>
 
-        <div class="stat-card danger">
+        <button type="button" class="stat-card danger" onclick="openStatDrilldown('RIBA_HOLD')">
           <div class="stat-label">เงินต้องคัดออก (ดอกเบี้ย)</div>
           <div class="stat-value" id="ribaHoldDisplay">฿0</div>
           <div class="stat-sub">ห้ามใช้ส่วนตัว ต้องจ่ายออกสาธารณะ</div>
-        </div>
+          <div class="stat-tap-hint">กดดูรายการคัดออก →</div>
+        </button>
 
-        <div class="stat-card">
+        <button type="button" class="stat-card" onclick="openStatDrilldown('MONTHLY_OBLIGATION')">
           <div class="stat-label">จำเป็น + ทำทานเดือนนี้</div>
           <div class="stat-value" id="monthlyObligationDisplay">฿0</div>
           <div class="stat-sub">ครอบครัว พื้นฐาน และทาน</div>
-        </div>
+          <div class="stat-tap-hint">กดดูรายการเดือนนี้ →</div>
+        </button>
       </div>
     </div>
   </section>
@@ -965,6 +993,31 @@
       </div>
     </div>
   </section>
+
+  <div class="modal-backdrop" id="statDrilldownModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <strong id="drilldownTitle">รายการที่เกี่ยวข้อง</strong>
+        <button type="button" onclick="closeModal('statDrilldownModal')" style="background:none; border:none; color:#fff; font-size:1.15rem; cursor:pointer;">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="wallet-modal-summary">
+          <div style="min-width:0;">
+            <div style="font-size:0.74rem; color:var(--text-muted);" id="drilldownDesc">ยอดรวมในหมวดนี้</div>
+            <div style="font-size:1.25rem; font-weight:700; color:var(--emerald-900);" id="drilldownAmount">฿0</div>
+          </div>
+          <button type="button" class="btn btn-gold" id="drilldownActionBtn" onclick="runDrilldownAction()">
+            จัดการ
+          </button>
+        </div>
+
+        <div style="font-size:0.8rem; font-weight:700; color:var(--emerald-900); margin-bottom:6px;" id="drilldownListLabel">
+          รายการที่เกี่ยวข้อง
+        </div>
+        <div class="tx-list" id="drilldownTxList" style="max-height:300px;"></div>
+      </div>
+    </div>
+  </div>
 
   <div class="modal-backdrop" id="monthlySummaryModal">
     <div class="modal-box">
@@ -1226,9 +1279,9 @@
         <button type="button" onclick="closeModal('guideModal')" style="background:none; border:none; color:#fff; font-size:1.15rem; cursor:pointer;">✕</button>
       </div>
       <div class="modal-body" style="font-size:0.84rem; display:flex; flex-direction:column; gap:8px;">
-        <p><strong>1. ย้ายเงินระหว่างกระเป๋า:</strong> หากถอนเงินสดจากบัญชีหมุนเวียนหรือย้ายเงินไปออม ให้เลือกเมนู <strong>"ย้ายเงินไปกระเป๋าอื่น (⇄)"</strong> เพื่อให้ยอดกระเป๋าอัปเดตโดยไม่นับซ้ำเป็นรายรับ-รายจ่าย</p>
-        <p><strong>2. คัดแยกดอกเบี้ย:</strong> แตะที่ <strong>"⚠️ กล่องดอกเบี้ยต้องคัดออก"</strong> ระบบจะหักยอดดอกเบี้ยออกจากบัญชีต้นทางมาพักรอจ่ายออกสาธารณะ และหักออกจากยอดคงเหลือสุทธิของเดือน</p>
-        <p><strong>3. กดดูสรุปรายเดือน:</strong> แตะที่กล่อง <strong>"📊 สรุปรายเดือน"</strong> เพื่อดูยอดรับ จ่าย คงเหลือสุทธิ ยอดคัดออก และสัดส่วนรายจ่าย 3 หมวดได้ทันที</p>
+        <p><strong>1. กดดูรายการจากการ์ดสรุป:</strong> แตะที่การ์ด 4 ใบด้านบนเพื่อเปิดดูรายการที่เกี่ยวข้องได้ทันที และกดปุ่มลัดเพื่อจัดการต่อได้สะดวก</p>
+        <p><strong>2. ย้ายเงินระหว่างกระเป๋า:</strong> หากถอนเงินสดจากบัญชีหมุนเวียนหรือย้ายเงินไปออม ให้เลือกเมนู <strong>"ย้ายเงินไปกระเป๋าอื่น (⇄)"</strong> เพื่อให้ยอดกระเป๋าอัปเดตโดยไม่นับซ้ำ</p>
+        <p><strong>3. คัดแยกดอกเบี้ย:</strong> แตะที่ <strong>"⚠️ กล่องดอกเบี้ยต้องคัดออก"</strong> ระบบจะหักยอดดอกเบี้ยออกจากบัญชีต้นทางมาพักรอจ่ายออกสาธารณะ และหักออกจากยอดคงเหลือสุทธิของเดือน</p>
       </div>
     </div>
   </div>
@@ -1299,6 +1352,7 @@
     };
 
     let activeWalletModal = 'CASH';
+    let activeDrilldownKey = 'NET_HALAL';
     let calcTargetInputId = 'wqAmount';
     let currentDuaObj = DUAS.WELCOME_INCOME;
     let calcExpression = '';
@@ -1345,6 +1399,103 @@
       state.settings.hawlStartDate = document.getElementById('hawlStartDate').value;
       saveState();
       render();
+    }
+
+    function openStatDrilldown(key) {
+      activeDrilldownKey = key;
+      const totals = computeTotals();
+      const selectedMonth = document.getElementById('filterMonth').value || getLocalTodayStr().slice(0, 7);
+      const goldPerBaht = state.settings.goldPricePerBaht || 44000;
+      const nisabTarget = (85 / 15.244) * goldPerBaht;
+      const zakatDue = totals.netHalal >= nisabTarget ? totals.netHalal * 0.025 : 0;
+
+      const titleEl = document.getElementById('drilldownTitle');
+      const descEl = document.getElementById('drilldownDesc');
+      const amtEl = document.getElementById('drilldownAmount');
+      const actionBtn = document.getElementById('drilldownActionBtn');
+      const listLabel = document.getElementById('drilldownListLabel');
+      const listEl = document.getElementById('drilldownTxList');
+
+      amtEl.style.color = 'var(--emerald-900)';
+      actionBtn.style.display = 'inline-flex';
+
+      let matchedTx = [];
+
+      if (key === 'NET_HALAL') {
+        titleEl.textContent = '💰 รายการเงินฮาลาลสุทธิรวม (3 กระเป๋า)';
+        descEl.textContent = `เงินสด ${formatTHB(totals.wallets.CASH)} + หมุนเวียน ${formatTHB(totals.wallets.BANK)} + ออมฮาลาล ${formatTHB(totals.wallets.SAVINGS)}`;
+        amtEl.textContent = formatTHB(totals.netHalal);
+        actionBtn.textContent = 'เปิดกระเป๋าเงินสด';
+        listLabel.textContent = 'รายการเข้า-ออกใน 3 กระเป๋าหลัก';
+        matchedTx = state.transactions.filter(tx => {
+          if (tx.type === 'HALAL_INCOME' || tx.type.startsWith('EXPENSE_') || tx.type === 'TRANSFER') return true;
+          if ((tx.type === 'NON_HALAL' || tx.type === 'ZAKAT_IN') && tx.sourceWallet && tx.sourceWallet !== 'NONE') return true;
+          return false;
+        });
+      } else if (key === 'ZAKAT_EST') {
+        titleEl.textContent = '⚖️ รายการซะกาตและกล่องซะกาต';
+        descEl.textContent = `ซะกาตประเมิน (2.5%/ปี): ${formatTHB(zakatDue)} • ยอดในกล่องซะกาต: ${formatTHB(totals.zakatBox)}`;
+        amtEl.textContent = formatTHB(zakatDue);
+        actionBtn.textContent = 'เปิดกล่องซะกาต';
+        listLabel.textContent = 'รายการกันยอดซะกาตและจ่ายซะกาต';
+        matchedTx = state.transactions.filter(tx =>
+          tx.type === 'ZAKAT_IN' || tx.type === 'ZAKAT_OUT' || (tx.category && tx.category.includes('ซะกาต'))
+        );
+      } else if (key === 'RIBA_HOLD') {
+        titleEl.textContent = '⚠️ รายการเงินต้องคัดออก (ดอกเบี้ย)';
+        descEl.textContent = 'ยอดดอกเบี้ยรอคัดแยก/ชำระล้างออกสาธารณะ';
+        amtEl.textContent = formatTHB(totals.ribaHold);
+        amtEl.style.color = 'var(--danger)';
+        actionBtn.textContent = 'เปิดกล่องคัดออก';
+        listLabel.textContent = 'รายการคัดแยกดอกเบี้ยทั้งหมด';
+        matchedTx = state.transactions.filter(tx => tx.type === 'NON_HALAL');
+      } else if (key === 'MONTHLY_OBLIGATION') {
+        titleEl.textContent = `📌 รายการจำเป็น + ทำทาน (${selectedMonth})`;
+        descEl.textContent = 'รวมภาระครอบครัว/ศาสนา ปัจจัยพื้นฐาน และยอดจ่ายซะกาต/ทานในเดือนที่เลือก';
+        amtEl.textContent = formatTHB(totals.monthlyObligation);
+        actionBtn.textContent = 'ดูสรุปรายเดือน';
+        listLabel.textContent = `รายการหมวดจำเป็นและทำทานในเดือน ${selectedMonth}`;
+        matchedTx = state.transactions.filter(tx => {
+          if (selectedMonth && (!tx.date || !tx.date.startsWith(selectedMonth))) return false;
+          return tx.type === 'EXPENSE_OBLIGATION' || tx.type === 'EXPENSE_BASIC' || tx.type === 'ZAKAT_OUT';
+        });
+      }
+
+      listEl.innerHTML = '';
+      if (matchedTx.length === 0) {
+        listEl.innerHTML = '<p style="text-align:center; color:var(--text-muted); padding:16px; font-size:0.82rem;">ยังไม่มีรายการในกลุ่มนี้</p>';
+      } else {
+        matchedTx.forEach(tx => {
+          const item = document.createElement('div');
+          item.className = 'tx-item';
+          const isIn = tx.type === 'HALAL_INCOME';
+          const isRiba = tx.type === 'NON_HALAL';
+          const sign = isIn ? '+' : (isRiba ? '!' : '-');
+          const color = isIn ? 'var(--emerald-800)' : (isRiba ? 'var(--danger)' : 'var(--text-main)');
+
+          item.innerHTML = `
+            <div style="min-width:0;">
+              <div style="font-weight:600; font-size:0.84rem; overflow:hidden; text-overflow:ellipsis;">${tx.category}</div>
+              <div style="font-size:0.72rem; color:var(--text-muted);">${tx.date} ${tx.note ? '• ' + tx.note : ''}</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+              <strong style="color:${color}; font-size:0.86rem;">${sign}${formatTHB(tx.amount)}</strong>
+              <button type="button" onclick="deleteTx(${tx.id}); openStatDrilldown('${key}');" style="background:none; border:none; color:#999; cursor:pointer;">🗑️</button>
+            </div>
+          `;
+          listEl.appendChild(item);
+        });
+      }
+
+      document.getElementById('statDrilldownModal').classList.add('open');
+    }
+
+    function runDrilldownAction() {
+      closeModal('statDrilldownModal');
+      if (activeDrilldownKey === 'NET_HALAL') openWalletModal('CASH');
+      else if (activeDrilldownKey === 'ZAKAT_EST') openWalletModal('ZAKAT');
+      else if (activeDrilldownKey === 'RIBA_HOLD') openWalletModal('RIBA');
+      else if (activeDrilldownKey === 'MONTHLY_OBLIGATION') openMonthlySummaryModal();
     }
 
     function openMonthlySummaryModal() {
