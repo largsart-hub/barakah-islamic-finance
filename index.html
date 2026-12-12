@@ -31,7 +31,7 @@
       --warning-bg: #fffbeb;
       --border: #e2dfd5;
       --radius: 14px;
-      --shadow: 0 3px 12px rgba(6, 55, 41, 0.06);
+      --shadow: 0 4px 14px rgba(6, 35, 26, 0.12);
     }
 
     * {
@@ -46,7 +46,7 @@
       background-color: var(--ivory-bg);
       color: var(--text-main);
       line-height: 1.45;
-      padding-bottom: 36px;
+      padding-bottom: 0;
       overflow-x: hidden;
     }
 
@@ -54,16 +54,18 @@
       touch-action: manipulation;
     }
 
-    .islamic-header {
+    /* Extended Islamic Emerald Banner covering Header + 4 Summary Cards */
+    .islamic-hero-zone {
       background: linear-gradient(135deg, var(--emerald-900) 0%, var(--emerald-800) 100%);
       color: #fff;
-      padding: 14px 12px 24px;
+      padding: 14px 12px 18px;
       position: relative;
       overflow: hidden;
       border-bottom: 3px solid var(--gold-500);
+      margin-bottom: 10px;
     }
 
-    .islamic-header::before {
+    .islamic-hero-zone::before {
       content: "";
       position: absolute;
       inset: 0;
@@ -83,11 +85,9 @@
       z-index: 1;
     }
 
-    .header-top {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 10px;
+    .islamic-hero-zone .container,
+    .islamic-footer-zone .container {
+      padding: 0;
     }
 
     .brand-title {
@@ -95,6 +95,7 @@
       align-items: center;
       gap: 10px;
       min-width: 0;
+      margin-bottom: 12px;
     }
 
     .brand-emblem {
@@ -115,19 +116,12 @@
     .brand-title h1 { font-size: 1.15rem; font-weight: 700; color: #fff; line-height: 1.25; }
     .brand-title p { font-size: 0.74rem; color: var(--gold-200); line-height: 1.3; }
 
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
-
     .btn {
       border: none;
       border-radius: 8px;
-      padding: 6px 10px;
+      padding: 7px 11px;
       font-family: 'Sarabun', sans-serif;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
@@ -136,17 +130,18 @@
       gap: 4px;
       transition: all 0.15s ease;
       white-space: nowrap;
+      min-height: 34px;
     }
 
     .btn-gold { background: var(--gold-500); color: var(--emerald-900); }
     .btn-gold:hover { background: #e3be44; }
 
     .btn-outline-light {
-      background: rgba(255,255,255,0.12);
+      background: rgba(255, 255, 255, 0.12);
       color: #fff;
       border: 1px solid rgba(212, 175, 55, 0.45);
     }
-    .btn-outline-light:hover { background: rgba(255,255,255,0.22); }
+    .btn-outline-light:hover { background: rgba(255, 255, 255, 0.22); }
 
     .btn-emerald { background: var(--emerald-800); color: #fff; }
     .btn-emerald:hover { background: var(--emerald-700); }
@@ -160,46 +155,11 @@
     }
     .btn-ghost:hover { background: #f0ece1; }
 
-    .toggle-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: rgba(0,0,0,0.25);
-      padding: 5px 9px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      color: var(--gold-200);
-      border: 1px solid rgba(212,175,55,0.3);
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .status-bar {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(212, 175, 55, 0.4);
-      border-radius: 10px;
-      padding: 8px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      font-size: 0.76rem;
-    }
-
-    .status-badge {
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.73rem;
-      font-weight: 700;
-      background: var(--gold-500);
-      color: var(--emerald-900);
-    }
-
+    /* 1. Top Summary Cards on Emerald Background */
     .summary-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
-      margin-top: -14px;
-      margin-bottom: 10px;
     }
 
     @media (min-width: 820px) {
@@ -211,7 +171,7 @@
       border-radius: 11px;
       padding: 9px 10px;
       box-shadow: var(--shadow);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       border-top: 3px solid var(--emerald-700);
       min-width: 0;
     }
@@ -245,6 +205,7 @@
       line-height: 1.25;
     }
 
+    /* 2. Middle Interactive 4-Wallet Strip */
     .wallets-bar {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -258,19 +219,20 @@
 
     .wallet-chip {
       background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 9px 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 11px;
+      min-height: 66px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 6px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
       cursor: pointer;
       text-align: left;
       font-family: 'Sarabun', sans-serif;
       min-width: 0;
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
     }
 
     .wallet-chip:hover {
@@ -278,29 +240,34 @@
       border-color: var(--emerald-700);
     }
 
+    .wallet-chip:active {
+      transform: scale(0.98);
+      background-color: #f6f4ed;
+    }
+
     .wallet-chip-left {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 3px;
       min-width: 0;
     }
 
     .wallet-chip span {
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       color: var(--text-main);
       font-weight: 700;
       line-height: 1.25;
     }
 
     .wallet-chip small {
-      font-size: 0.64rem;
+      font-size: 0.66rem;
       color: var(--emerald-700);
       font-weight: 600;
       line-height: 1.2;
     }
 
     .wallet-chip strong {
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       color: var(--emerald-900);
       white-space: nowrap;
       flex-shrink: 0;
@@ -311,6 +278,7 @@
       border-color: #fecaca;
     }
     .wallet-chip.riba-chip:hover { border-color: var(--danger); }
+    .wallet-chip.riba-chip:active { background-color: #fee2e2; }
     .wallet-chip.riba-chip span,
     .wallet-chip.riba-chip strong { color: var(--danger); }
     .wallet-chip.riba-chip small { color: #991b1b; }
@@ -319,7 +287,7 @@
       background: var(--card-bg);
       border-radius: 12px;
       border: 1px solid var(--border);
-      box-shadow: var(--shadow);
+      box-shadow: 0 3px 12px rgba(6, 55, 41, 0.06);
       margin-bottom: 10px;
       overflow: hidden;
     }
@@ -389,9 +357,9 @@
       background: var(--card-bg);
       border-radius: 12px;
       padding: 12px;
-      box-shadow: var(--shadow);
+      box-shadow: 0 3px 12px rgba(6, 55, 41, 0.06);
       border: 1px solid var(--border);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .card-title {
@@ -405,6 +373,72 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+    }
+
+    /* Bottom Islamic Emerald Zone below Zakat Card */
+    .islamic-footer-zone {
+      background: linear-gradient(135deg, var(--emerald-900) 0%, var(--emerald-800) 100%);
+      color: #fff;
+      padding: 18px 12px 36px;
+      position: relative;
+      overflow: hidden;
+      border-top: 3px solid var(--gold-500);
+    }
+
+    .islamic-footer-zone::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.08;
+      background-image: radial-gradient(circle at 20px 20px, var(--gold-500) 2px, transparent 2px),
+                        linear-gradient(45deg, transparent 48%, var(--gold-500) 49%, var(--gold-500) 51%, transparent 52%),
+                        linear-gradient(-45deg, transparent 48%, var(--gold-500) 49%, var(--gold-500) 51%, transparent 52%);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 6px 10px;
+      min-height: 34px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--gold-200);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .status-bar {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 10px;
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.78rem;
+    }
+
+    .status-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--gold-500);
+      color: var(--emerald-900);
     }
 
     .form-group { margin-bottom: 8px; }
@@ -697,68 +731,45 @@
 </head>
 <body>
 
-  <header class="islamic-header">
+  <section class="islamic-hero-zone">
     <div class="container">
-      <div class="header-top">
-        <div class="brand-title">
-          <div class="brand-emblem">ب</div>
-          <div>
-            <h1>บะเราะกะฮ์ (Barakah)</h1>
-            <p>บัญชีรายรับ-รายจ่าย แยกกระเป๋าเงิน และซะกาตตามอิสลาม</p>
-          </div>
+      <header class="brand-title">
+        <div class="brand-emblem">ب</div>
+        <div>
+          <h1>บะเราะกะฮ์ (Barakah)</h1>
+          <p>บัญชีรายรับ-รายจ่าย แยกกระเป๋าเงิน และซะกาตตามอิสลาม</p>
+        </div>
+      </header>
+
+      <div class="summary-grid">
+        <div class="stat-card">
+          <div class="stat-label">เงินฮาลาลสุทธิรวม (3 กระเป๋า)</div>
+          <div class="stat-value" id="netHalalDisplay">฿0</div>
+          <div class="stat-sub">ไม่รวมดอกเบี้ยต้องคัดออก</div>
         </div>
 
-        <div class="toolbar">
-          <label class="toggle-pill" title="เปิดหรือปิดดุอาอ์ป๊อปอัพอัตโนมัติหลังบันทึกรายการ">
-            <input type="checkbox" id="autoDuaToggle" checked style="width:auto;" />
-            <span>ดุอาอ์อัตโนมัติ</span>
-          </label>
-          <button type="button" class="btn btn-outline-light" onclick="openCalcModal('wqAmount')">🧮 เครื่องคิดเลข</button>
-          <button type="button" class="btn btn-gold" onclick="openDuaLibrary()">🤲 คลังดุอาอ์</button>
-          <button type="button" class="btn btn-outline-light" onclick="openBackupModal()">💾 สำรอง/กู้คืน</button>
-          <button type="button" class="btn btn-outline-light" onclick="openGuideModal()">📖 คู่มือ</button>
+        <div class="stat-card gold">
+          <div class="stat-label">ซะกาตประเมิน (2.5%/ปี)</div>
+          <div class="stat-value" id="zakatDueDisplay">฿0</div>
+          <div class="stat-sub" id="nisabStatusText">ยังไม่ถึงเกณฑ์ขั้นต่ำ (นิศอบ)</div>
         </div>
-      </div>
 
-      <div class="status-bar">
-        <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
-          <span style="color:var(--gold-200);">สถานะการเงิน:</span>
-          <span class="status-badge" id="statusBadge">กำลังประเมิน...</span>
+        <div class="stat-card danger">
+          <div class="stat-label">เงินต้องคัดออก (ดอกเบี้ย)</div>
+          <div class="stat-value" id="ribaHoldDisplay">฿0</div>
+          <div class="stat-sub">ห้ามใช้ส่วนตัว ต้องจ่ายออกสาธารณะ</div>
         </div>
-        <div style="color:#e6f4ef; line-height:1.35;" id="statusAdvice">
-          บันทึกรายรับและรายจ่ายเพื่อประเมินความเพียงพอและเกณฑ์ซะกาต
+
+        <div class="stat-card">
+          <div class="stat-label">จำเป็น + ทำทานเดือนนี้</div>
+          <div class="stat-value" id="monthlyObligationDisplay">฿0</div>
+          <div class="stat-sub">ครอบครัว พื้นฐาน และทาน</div>
         </div>
       </div>
     </div>
-  </header>
+  </section>
 
   <main class="container">
-    <section class="summary-grid">
-      <div class="stat-card">
-        <div class="stat-label">เงินฮาลาลสุทธิรวม (3 กระเป๋า)</div>
-        <div class="stat-value" id="netHalalDisplay">฿0</div>
-        <div class="stat-sub">ไม่รวมดอกเบี้ยต้องคัดออก</div>
-      </div>
-
-      <div class="stat-card gold">
-        <div class="stat-label">ซะกาตประเมิน (2.5%/ปี)</div>
-        <div class="stat-value" id="zakatDueDisplay">฿0</div>
-        <div class="stat-sub" id="nisabStatusText">ยังไม่ถึงเกณฑ์ขั้นต่ำ (นิศอบ)</div>
-      </div>
-
-      <div class="stat-card danger">
-        <div class="stat-label">เงินต้องคัดออก (ดอกเบี้ย)</div>
-        <div class="stat-value" id="ribaHoldDisplay">฿0</div>
-        <div class="stat-sub">ห้ามใช้ส่วนตัว ต้องจ่ายออกสาธารณะ</div>
-      </div>
-
-      <div class="stat-card">
-        <div class="stat-label">จำเป็น + ทำทานเดือนนี้</div>
-        <div class="stat-value" id="monthlyObligationDisplay">฿0</div>
-        <div class="stat-sub">ครอบครัว พื้นฐาน และทาน</div>
-      </div>
-    </section>
-
     <section class="wallets-bar">
       <button type="button" class="wallet-chip" onclick="openWalletModal('CASH')">
         <div class="wallet-chip-left">
@@ -797,7 +808,7 @@
       <div class="collapsible-header" onclick="toggleMonthlyHistoryCard()">
         <div class="collapsible-title-row">
           <span class="collapsible-title">📊 สรุปรายเดือนและประวัติรายการ</span>
-          <button type="button" class="btn btn-ghost" style="padding:3px 8px; font-size:0.74rem;" id="toggleHistoryBtn">
+          <button type="button" class="btn btn-ghost" style="padding:3px 8px; font-size:0.74rem; min-height:28px;" id="toggleHistoryBtn">
             ▼ เปิดดู
           </button>
         </div>
@@ -810,8 +821,8 @@
 
       <div class="collapsible-body">
         <div style="display:flex; justify-content:flex-end; gap:6px; margin-bottom:8px;">
-          <button type="button" class="btn btn-ghost" style="padding:4px 9px; font-size:0.74rem;" onclick="exportCSV()">ส่งออก CSV</button>
-          <button type="button" class="btn btn-ghost" style="padding:4px 9px; font-size:0.74rem; color:var(--danger);" onclick="clearAllData()">ล้างข้อมูล</button>
+          <button type="button" class="btn btn-ghost" style="padding:4px 9px; font-size:0.74rem; min-height:28px;" onclick="exportCSV()">ส่งออก CSV</button>
+          <button type="button" class="btn btn-ghost" style="padding:4px 9px; font-size:0.74rem; min-height:28px; color:var(--danger);" onclick="clearAllData()">ล้างข้อมูล</button>
         </div>
 
         <div class="row-3" style="margin-bottom:8px;">
@@ -877,7 +888,7 @@
     <section class="card">
       <div class="card-title">
         <span>⚖️ เกณฑ์ซะกาต (ทองคำ 85 กรัม)</span>
-        <button type="button" class="btn btn-ghost" style="padding:3px 8px; font-size:0.74rem;" onclick="toggleGoldSetting()">ตั้งค่าราคาทอง</button>
+        <button type="button" class="btn btn-ghost" style="padding:3px 8px; font-size:0.74rem; min-height:28px;" onclick="toggleGoldSetting()">ตั้งค่าราคาทอง</button>
       </div>
 
       <div id="goldSettingBox" style="display:none; background:var(--ivory-bg); padding:8px; border-radius:8px; margin-bottom:8px; border:1px solid var(--border);">
@@ -905,6 +916,31 @@
       </p>
     </section>
   </main>
+
+  <section class="islamic-footer-zone">
+    <div class="container">
+      <div class="toolbar">
+        <label class="toggle-pill" title="เปิดหรือปิดดุอาอ์ป๊อปอัพอัตโนมัติหลังบันทึกรายการ">
+          <input type="checkbox" id="autoDuaToggle" checked style="width:auto;" />
+          <span>ดุอาอ์อัตโนมัติ</span>
+        </label>
+        <button type="button" class="btn btn-outline-light" onclick="openCalcModal('wqAmount')">🧮 เครื่องคิดเลข</button>
+        <button type="button" class="btn btn-gold" onclick="openDuaLibrary()">🤲 คลังดุอาอ์</button>
+        <button type="button" class="btn btn-outline-light" onclick="openBackupModal()">💾 สำรอง/กู้คืน</button>
+        <button type="button" class="btn btn-outline-light" onclick="openGuideModal()">📖 คู่มือ</button>
+      </div>
+
+      <div class="status-bar">
+        <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+          <span style="color:var(--gold-200);">สถานะการเงิน:</span>
+          <span class="status-badge" id="statusBadge">กำลังประเมิน...</span>
+        </div>
+        <div style="color:#e6f4ef; line-height:1.35;" id="statusAdvice">
+          บันทึกรายรับและรายจ่ายเพื่อประเมินความเพียงพอและเกณฑ์ซะกาต
+        </div>
+      </div>
+    </div>
+  </section>
 
   <div class="modal-backdrop" id="walletModal">
     <div class="modal-box">
@@ -1022,10 +1058,10 @@
       </div>
       <div class="modal-body">
         <div class="dua-tabs">
-          <button type="button" class="btn btn-ghost" style="padding:4px 8px; font-size:0.74rem;" onclick="showDuaByKey('WELCOME_INCOME')">ขอริสกีฮาลาล</button>
-          <button type="button" class="btn btn-ghost" style="padding:4px 8px; font-size:0.74rem;" onclick="showDuaByKey('CHARITY')">จ่ายซะกาต/ทำทาน</button>
-          <button type="button" class="btn btn-ghost" style="padding:4px 8px; font-size:0.74rem;" onclick="showDuaByKey('DEBT')">ขอปลดหนี้</button>
-          <button type="button" class="btn btn-ghost" style="padding:4px 8px; font-size:0.74rem;" onclick="showDuaByKey('PURIFY')">ชำระล้างทรัพย์</button>
+          <button type="button" class="btn btn-ghost" style="padding:4px 8px; font-size:0.74rem; min-height:28px;" onclick="showDuaByKey('WELCOME_INCOME')">ขอริสกีฮาลาล</button>
+          <button type="button" class="btn btn-ghost" style="padding:4px 8px; font-size:0.74rem; min-height:28px;" onclick="showDuaByKey('CHARITY')">จ่ายซะกาต/ทำทาน</button>
+          <button type="button" class="btn btn-ghost" style="padding:4px 8px; font-size:0.74rem; min-height:28px;" onclick="showDuaByKey('DEBT')">ขอปลดหนี้</button>
+          <button type="button" class="btn btn-ghost" style="padding:4px 8px; font-size:0.74rem; min-height:28px;" onclick="showDuaByKey('PURIFY')">ชำระล้างทรัพย์</button>
         </div>
         <div class="arabic-text" id="duaArabic"></div>
         <div class="dua-translit" id="duaTranslit"></div>
