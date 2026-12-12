@@ -54,7 +54,6 @@
       touch-action: manipulation;
     }
 
-    /* Extended Islamic Emerald Banner covering Header + 4 Summary Cards */
     .islamic-hero-zone {
       background: linear-gradient(135deg, var(--emerald-900) 0%, var(--emerald-800) 100%);
       color: #fff;
@@ -155,7 +154,6 @@
     }
     .btn-ghost:hover { background: #f0ece1; }
 
-    /* 1. Top Summary Cards on Emerald Background */
     .summary-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -205,7 +203,6 @@
       line-height: 1.25;
     }
 
-    /* 2. Middle Interactive 4-Wallet Strip */
     .wallets-bar {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -375,7 +372,6 @@
       gap: 8px;
     }
 
-    /* Bottom Islamic Emerald Zone below Zakat Card */
     .islamic-footer-zone {
       background: linear-gradient(135deg, var(--emerald-900) 0%, var(--emerald-800) 100%);
       color: #fff;
@@ -745,7 +741,7 @@
         <div class="stat-card">
           <div class="stat-label">เงินฮาลาลสุทธิรวม (3 กระเป๋า)</div>
           <div class="stat-value" id="netHalalDisplay">฿0</div>
-          <div class="stat-sub">ไม่รวมดอกเบี้ยต้องคัดออก</div>
+          <div class="stat-sub">ไม่รวมดอกเบี้ยที่คัดแยกออก</div>
         </div>
 
         <div class="stat-card gold">
@@ -798,7 +794,7 @@
       <button type="button" class="wallet-chip riba-chip" onclick="openWalletModal('RIBA')">
         <div class="wallet-chip-left">
           <span>⚠️ กล่องดอกเบี้ยต้องคัดออก</span>
-          <small>กดบันทึก/ชำระล้าง & ประวัติ</small>
+          <small>กดคัดแยก/ชำระล้าง & ประวัติ</small>
         </div>
         <strong id="walletRibaDisplay">฿0</strong>
       </button>
@@ -960,9 +956,22 @@
         </div>
 
         <form id="walletQuickForm" style="background:var(--ivory-bg); padding:10px; border-radius:10px; border:1px solid var(--border); margin-bottom:12px;">
-          <div style="font-size:0.82rem; font-weight:700; color:var(--emerald-900); margin-bottom:6px;">
+          <div style="font-size:0.82rem; font-weight:700; color:var(--emerald-900); margin-bottom:6px;" id="walletQuickFormTitle">
             ⚡ บันทึกรับ/จ่ายในกระเป๋านี้ทันที
           </div>
+
+          <div id="walletRibaFields" style="display:none;">
+            <div class="form-group">
+              <label>คัดแยกดอกเบี้ยออกจากบัญชี/กระเป๋าต้นทาง</label>
+              <select id="wqSourceWallet">
+                <option value="BANK">🏦 บัญชีหมุนเวียน / วาดีอะฮ์</option>
+                <option value="SAVINGS">🕌 เงินออมฮาลาล / ซะกาต</option>
+                <option value="CASH">💵 กระเป๋าเงินสด</option>
+                <option value="NONE">ไม่ต้องหักจากกระเป๋าใด (บันทึกยอดดอกเบี้ยอย่างเดียว)</option>
+              </select>
+            </div>
+          </div>
+
           <div class="row-2" id="walletStandardFields">
             <div class="form-group">
               <label>ทำรายการ</label>
@@ -987,11 +996,11 @@
             </div>
             <div class="form-group">
               <label>บันทึกสั้นๆ</label>
-              <input type="text" id="wqNote" placeholder="เช่น ค่าอาหาร, ดอกเบี้ยบัญชี" />
+              <input type="text" id="wqNote" placeholder="เช่น ดอกเบี้ยเงินฝากประจำเดือน" />
             </div>
           </div>
 
-          <button type="submit" class="btn btn-emerald" style="width:100%; justify-content:center; padding:8px;">
+          <button type="submit" class="btn btn-emerald" id="walletSubmitBtn" style="width:100%; justify-content:center; padding:8px;">
             + บันทึกลงกระเป๋านี้
           </button>
         </form>
@@ -1102,7 +1111,7 @@
         <button type="button" onclick="closeModal('guideModal')" style="background:none; border:none; color:#fff; font-size:1.15rem; cursor:pointer;">✕</button>
       </div>
       <div class="modal-body" style="font-size:0.84rem; display:flex; flex-direction:column; gap:8px;">
-        <p><strong>1. แตะที่กล่องกระเป๋าเงิน:</strong> กดที่กล่องเงินสด บัญชีหมุนเวียน เงินออม หรือกล่องดอกเบี้ย เพื่อบันทึกรับ/จ่าย ใช้เครื่องคิดเลข และดูประวัติเฉพาะกระเป๋านั้นได้ทันที</p>
+        <p><strong>1. คัดแยกดอกเบี้ยออกจากบัญชี:</strong> กดที่ "⚠️ กล่องดอกเบี้ยต้องคัดออก" แล้วเลือกบัญชี/กระเป๋าต้นทางที่ดอกเบี้ยผสมอยู่ ระบบจะหักยอดนั้นออกจากกระเป๋าต้นทางและย้ายเข้ากล่องดอกเบี้ยให้ทันที</p>
         <p><strong>2. เปิดดูสรุปรายเดือน:</strong> กดแถบ "สรุปรายเดือนและประวัติรายการ" เพื่อกางดูหรือพับเก็บได้โดยไม่ต้องเลื่อนลงลึก</p>
         <p><strong>3. หมายเหตุ:</strong> ตัวเลขซะกาตเป็นการประเมินเบื้องต้นจากเกณฑ์ทองคำ 85 กรัม ควรตรวจสอบรายละเอียดเฉพาะกรณีกับผู้รู้เพิ่มเติม</p>
       </div>
@@ -1113,10 +1122,11 @@
     const STORAGE_KEY = 'barakah_islamic_finance_v1';
 
     const WALLET_LABELS = {
-      CASH: '💵 เงินสด',
-      BANK: '🏦 บัญชีหมุนเวียน',
-      SAVINGS: '🕌 เงินออมฮาลาล',
-      RIBA: '⚠️ กล่องดอกเบี้ยต้องคัดออก'
+      CASH: '💵 กระเป๋าเงินสด',
+      BANK: '🏦 บัญชีหมุนเวียน / วาดีอะฮ์',
+      SAVINGS: '🕌 เงินออมฮาลาล / ซะกาต',
+      RIBA: '⚠️ กล่องดอกเบี้ยต้องคัดออก',
+      NONE: 'ไม่หักจากกระเป๋า'
     };
 
     const CATEGORIES = {
@@ -1231,11 +1241,12 @@
       box.style.display = box.style.display === 'none' ? 'block' : 'none';
     }
 
-    function addTransaction({ date, wallet, type, category, amount, note }) {
+    function addTransaction({ date, wallet, sourceWallet = null, type, category, amount, note }) {
       const tx = {
         id: Date.now() + Math.floor(Math.random() * 1000),
         date,
         wallet,
+        sourceWallet,
         type,
         category,
         amount,
@@ -1261,11 +1272,22 @@
       document.getElementById('wqNote').value = '';
 
       const stdFields = document.getElementById('walletStandardFields');
+      const ribaFields = document.getElementById('walletRibaFields');
+      const formTitle = document.getElementById('walletQuickFormTitle');
+      const submitBtn = document.getElementById('walletSubmitBtn');
+
       if (walletKey === 'RIBA') {
         stdFields.style.display = 'none';
+        ribaFields.style.display = 'block';
+        document.getElementById('wqSourceWallet').value = 'BANK';
+        formTitle.textContent = '🔄 คัดแยกดอกเบี้ยออกจากบัญชีไปกล่องคัดออก';
+        submitBtn.textContent = '↗️ ย้ายยอดดอกเบี้ยเข้ากล่องคัดออก';
         document.getElementById('walletModalDesc').textContent = 'ยอดดอกเบี้ยรอคัดออก (ห้ามใช้ส่วนตัว)';
       } else {
         stdFields.style.display = 'grid';
+        ribaFields.style.display = 'none';
+        formTitle.textContent = '⚡ บันทึกรับ/จ่ายในกระเป๋านี้ทันที';
+        submitBtn.textContent = '+ บันทึกลงกระเป๋านี้';
         document.getElementById('walletModalDesc').textContent = 'ยอดเงินฮาลาลคงเหลือในกระเป๋านี้';
         document.getElementById('wqDirection').value = 'OUT';
         updateWalletQuickCategories();
@@ -1299,11 +1321,13 @@
       const todayStr = new Date().toISOString().slice(0, 10);
 
       if (activeWalletModal === 'RIBA') {
+        const srcWallet = document.getElementById('wqSourceWallet').value;
         addTransaction({
           date: todayStr,
-          wallet: 'BANK',
+          wallet: 'RIBA',
+          sourceWallet: srcWallet,
           type: 'NON_HALAL',
-          category: 'ดอกเบี้ยเงินฝากธนาคาร',
+          category: 'คัดแยกดอกเบี้ยออกจากบัญชี',
           amount,
           note
         });
@@ -1319,6 +1343,7 @@
         addTransaction({
           date: todayStr,
           wallet: activeWalletModal,
+          sourceWallet: null,
           type,
           category,
           amount,
@@ -1365,7 +1390,8 @@
 
       const walletTx = state.transactions.filter(tx => {
         if (activeWalletModal === 'RIBA') return tx.type === 'NON_HALAL';
-        return tx.type !== 'NON_HALAL' && (tx.wallet || 'BANK') === activeWalletModal;
+        if (tx.type === 'NON_HALAL') return tx.sourceWallet === activeWalletModal;
+        return (tx.wallet || 'BANK') === activeWalletModal;
       });
 
       listEl.innerHTML = '';
@@ -1377,14 +1403,31 @@
       walletTx.forEach(tx => {
         const div = document.createElement('div');
         div.className = 'tx-item';
-        const isIn = tx.type === 'HALAL_INCOME';
         const isRiba = tx.type === 'NON_HALAL';
-        const sign = isRiba ? (tx.purified ? '✓' : '!') : (isIn ? '+' : '-');
-        const color = isRiba ? 'var(--danger)' : (isIn ? 'var(--emerald-800)' : 'var(--text-main)');
+        const isIn = tx.type === 'HALAL_INCOME';
+
+        let sign = '-';
+        let color = 'var(--text-main)';
+        let labelText = tx.category;
+
+        if (isRiba) {
+          if (activeWalletModal === 'RIBA') {
+            sign = tx.purified ? '✓' : '+';
+            color = 'var(--danger)';
+            labelText = `${tx.category} ${tx.sourceWallet && tx.sourceWallet !== 'NONE' ? '(จาก ' + WALLET_LABELS[tx.sourceWallet] + ')' : ''} ${tx.purified ? '(ชำระล้างแล้ว)' : ''}`;
+          } else {
+            sign = '-';
+            color = 'var(--danger)';
+            labelText = `คัดแยกดอกเบี้ยไปกล่องคัดออก`;
+          }
+        } else if (isIn) {
+          sign = '+';
+          color = 'var(--emerald-800)';
+        }
 
         div.innerHTML = `
           <div style="min-width:0;">
-            <div style="font-weight:600; font-size:0.84rem; overflow:hidden; text-overflow:ellipsis;">${tx.category} ${isRiba && tx.purified ? '<span style="font-size:0.7rem; color:var(--warning);">(ชำระล้างแล้ว)</span>' : ''}</div>
+            <div style="font-weight:600; font-size:0.84rem; overflow:hidden; text-overflow:ellipsis;">${labelText}</div>
             <div style="font-size:0.72rem; color:var(--text-muted);">${tx.date} ${tx.note ? '• ' + tx.note : ''}</div>
           </div>
           <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
@@ -1519,6 +1562,9 @@
           wallets[w] = (wallets[w] || 0) + tx.amount;
         } else if (tx.type === 'NON_HALAL') {
           if (!tx.purified) ribaHold += tx.amount;
+          if (tx.sourceWallet && tx.sourceWallet !== 'NONE' && wallets[tx.sourceWallet] !== undefined) {
+            wallets[tx.sourceWallet] -= tx.amount;
+          }
         } else {
           halalExpense += tx.amount;
           wallets[w] = (wallets[w] || 0) - tx.amount;
@@ -1530,7 +1576,8 @@
         }
       });
 
-      const netHalal = Math.max(0, halalIncome - halalExpense);
+      const walletSum = (wallets.CASH || 0) + (wallets.BANK || 0) + (wallets.SAVINGS || 0);
+      const netHalal = Math.max(0, walletSum);
       return { halalIncome, halalExpense, ribaHold, monthlyObligation, wallets, netHalal };
     }
 
@@ -1659,12 +1706,14 @@
           color = 'var(--emerald-800)';
         } else if (tx.type === 'NON_HALAL') {
           badgeClass = tx.purified ? 'badge-purify' : 'badge-riba';
-          badgeText = tx.purified ? 'ชำระล้างออกแล้ว' : 'ดอกเบี้ยต้องคัดออก';
+          badgeText = tx.purified ? 'ชำระล้างออกแล้ว' : 'คัดแยกดอกเบี้ย';
           sign = '!';
           color = 'var(--danger)';
         }
 
-        const wLabel = tx.type === 'NON_HALAL' ? '⚠️ พักคัดออก' : (WALLET_LABELS[tx.wallet || 'BANK'] || '🏦 บัญชีหมุนเวียน');
+        const wLabel = tx.type === 'NON_HALAL'
+          ? (tx.sourceWallet && tx.sourceWallet !== 'NONE' ? `จาก ${WALLET_LABELS[tx.sourceWallet]} → ⚠️ คัดออก` : '⚠️ พักคัดออก')
+          : (WALLET_LABELS[tx.wallet || 'BANK'] || '🏦 บัญชีหมุนเวียน / วาดีอะฮ์');
 
         item.innerHTML = `
           <div style="min-width:0;">
@@ -1738,11 +1787,12 @@
     }
 
     function exportCSV() {
-      const rows = [['วันที่', 'กระเป๋าเงิน', 'ประเภท', 'หมวดหมู่', 'จำนวนเงิน', 'บันทึกเพิ่มเติม', 'สถานะชำระล้าง']];
+      const rows = [['วันที่', 'กระเป๋าเงิน', 'กระเป๋าต้นทางที่คัดแยก', 'ประเภท', 'หมวดหมู่', 'จำนวนเงิน', 'บันทึกเพิ่มเติม', 'สถานะชำระล้าง']];
       state.transactions.forEach(tx => {
         rows.push([
           tx.date,
-          tx.type === 'NON_HALAL' ? 'พักคัดออก' : (WALLET_LABELS[tx.wallet || 'BANK'] || 'บัญชีหมุนเวียน'),
+          WALLET_LABELS[tx.wallet || 'BANK'] || 'บัญชีหมุนเวียน / วาดีอะฮ์',
+          tx.sourceWallet ? (WALLET_LABELS[tx.sourceWallet] || tx.sourceWallet) : '-',
           tx.type,
           tx.category,
           tx.amount,
