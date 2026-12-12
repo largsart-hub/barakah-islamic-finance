@@ -995,7 +995,7 @@
           </div>
 
           <div id="mDeductionInfo" style="font-size:0.74rem; color:var(--text-muted); background:#fff; border:1px solid var(--border); border-radius:8px; padding:7px 9px; margin-bottom:10px; line-height:1.4;">
-            คัดแยกดอกเบี้ยเดือนนี้: <strong>฿0</strong> • กันเข้ากล่องซะกาต: <strong>฿0</strong>
+            หักคัดแยกดอกเบี้ยเดือนนี้: <strong>฿0</strong> • กันเข้ากล่องซะกาต: <strong>฿0</strong>
           </div>
 
           <div class="bar-row">
@@ -1227,7 +1227,7 @@
       </div>
       <div class="modal-body" style="font-size:0.84rem; display:flex; flex-direction:column; gap:8px;">
         <p><strong>1. ย้ายเงินระหว่างกระเป๋า:</strong> หากถอนเงินสดจากบัญชีหมุนเวียนหรือย้ายเงินไปออม ให้เลือกเมนู <strong>"ย้ายเงินไปกระเป๋าอื่น (⇄)"</strong> เพื่อให้ยอดกระเป๋าอัปเดตโดยไม่นับซ้ำเป็นรายรับ-รายจ่าย</p>
-        <p><strong>2. คัดแยกดอกเบี้ย:</strong> แตะที่ <strong>"⚠️ กล่องดอกเบี้ยต้องคัดออก"</strong> ระบบจะหักยอดดอกเบี้ยออกจากบัญชีต้นทางมาพักรอจ่ายออกสาธารณะ</p>
+        <p><strong>2. คัดแยกดอกเบี้ย:</strong> แตะที่ <strong>"⚠️ กล่องดอกเบี้ยต้องคัดออก"</strong> ระบบจะหักยอดดอกเบี้ยออกจากบัญชีต้นทางมาพักรอจ่ายออกสาธารณะ และหักออกจากยอดคงเหลือสุทธิของเดือน</p>
         <p><strong>3. กดดูสรุปรายเดือน:</strong> แตะที่กล่อง <strong>"📊 สรุปรายเดือน"</strong> เพื่อดูยอดรับ จ่าย คงเหลือสุทธิ ยอดคัดออก และสัดส่วนรายจ่าย 3 หมวดได้ทันที</p>
       </div>
     </div>
@@ -1246,7 +1246,14 @@
     };
 
     const CATEGORIES = {
-      HALAL_INCOME: ['เงินเดือน/ค่าจ้าง', 'กำไรค้าขายฮาลาล', 'รายได้เสริมสุจริต', 'เงินปันผล/กำไรมุฎอเราะบะฮ์', 'กำไร/ปันผลจากการลงทุนฮาลาล', 'เงินช่วยเหลือ/สมทบค่าใช้จ่าย'],
+      HALAL_INCOME: [
+        'เงินเดือน/ค่าจ้าง',
+        'กำไรค้าขายฮาลาล',
+        'รายได้เสริมสุจริต',
+        'เงินช่วยเหลือ/สมทบค่าใช้จ่าย',
+        'เงินปันผล/กำไรมุฎอเราะบะฮ์',
+        'กำไร/ปันผลจากการลงทุนฮาลาล'
+      ],
       SAVINGS_IN: ['ออมฮาลาลระยะยาว', 'ออมเพื่อฮัจญ์/อุมเราะฮ์'],
       NON_HALAL: ['ดอกเบี้ยเงินฝากธนาคาร', 'รายรับไม่สะอาดต้องคัดออก'],
       EXPENSE_OBLIGATION: ['นาฟาเกาะฮ์ (เลี้ยงดูครอบครัว/บุตร/พ่อแม่)', 'จ่ายซะกาต', 'เศาะดะเกาะฮ์ (ทำบุญ/บริจาค)', 'ชำระหนี้สิน'],
@@ -1914,7 +1921,9 @@
 
       mIncome = Math.round(mIncome * 100) / 100;
       mExpense = Math.round(mExpense * 100) / 100;
-      const mNet = Math.round((mIncome - mExpense) * 100) / 100;
+      mRibaSeparated = Math.round(mRibaSeparated * 100) / 100;
+      mZakatReserved = Math.round(mZakatReserved * 100) / 100;
+      const mNet = Math.round((mIncome - mExpense - mRibaSeparated) * 100) / 100;
 
       document.getElementById('walletCashDisplay').textContent = formatTHB(totals.wallets.CASH);
       document.getElementById('walletBankDisplay').textContent = formatTHB(totals.wallets.BANK);
@@ -1933,7 +1942,7 @@
       document.getElementById('mExpenseDisplay').textContent = formatTHB(mExpense);
       document.getElementById('mNetDisplay').textContent = formatTHB(mNet);
       document.getElementById('mDeductionInfo').innerHTML =
-        `คัดแยกดอกเบี้ยเดือนนี้: <strong>${formatTHB(mRibaSeparated)}</strong> • กันเข้ากล่องซะกาต: <strong>${formatTHB(mZakatReserved)}</strong>`;
+        `หักคัดแยกดอกเบี้ยเดือนนี้: <strong>${formatTHB(mRibaSeparated)}</strong> • กันเข้ากล่องซะกาต: <strong>${formatTHB(mZakatReserved)}</strong>`;
 
       const obPct = mExpense > 0 ? Math.round((mCatOb / mExpense) * 100) : 0;
       const baPct = mExpense > 0 ? Math.round((mCatBa / mExpense) * 100) : 0;
